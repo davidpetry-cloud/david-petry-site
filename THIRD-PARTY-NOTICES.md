@@ -19,6 +19,16 @@ licence text for each family is in `fonts/`.
 The OFL lets the fonts be bundled with a website as long as the licence comes
 with them and the fonts are not sold on their own.
 
+### Fonts embedded in the prompt book PDF
+
+`SUNO_prompt_book_David_Petry.pdf` embeds subsets of these fonts, as both
+licences allow:
+
+| Font | Copyright | Licence |
+|---|---|---|
+| Liberation Sans, Serif and Mono | Red Hat, Inc. | SIL Open Font License 1.1 |
+| TeX Gyre Heros | GUST e-foundry | GUST Font License (LPPL-based) |
+
 ## Dart SDK runtime: BSD 3-Clause
 
 `metronome.js` is compiled from `metronome/` with the Dart SDK's
