@@ -1607,6 +1607,18 @@ footer::before {
 }
 .score-back  { --art: url("art/score-back.svg");  background: linear-gradient(90deg, color-mix(in oklab, var(--amber) 55%, transparent), color-mix(in oklab, var(--teal) 75%, transparent) 60%); }
 .score-front { --art: url("art/score-front.svg"); background: linear-gradient(90deg, var(--amber) 35%, var(--teal)); }
+/* A slim band of the same drawing between sections (music.html): the
+   whole picture, scaled to fit, centred. */
+.score.score-band {
+  order: 0;
+  width: min(1100px, calc(100% - 40px));
+  height: clamp(64px, 11vw, 150px);
+  margin: 8px auto;
+}
+.score-band i {
+  -webkit-mask-size: contain;
+          mask-size: contain;
+}
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .score {
