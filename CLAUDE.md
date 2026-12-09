@@ -42,6 +42,13 @@ In this repo that means:
   `main`) costs 15 of 300 monthly credits, and bandwidth costs credits too.
   Deploy previews for pull requests are free. Batch site changes into as
   few merges to `main` as possible.
+- When Netlify credits run out, keep building and testing here, push to a
+  branch, and open a pull request labelled `waiting for Netlify`. Don't
+  merge it: merging is what deploys. After the monthly credit reset, merge
+  the waiting pull requests together so they ship in one deploy.
+- If a merge to `main` isn't live within a few minutes, Netlify may have
+  missed it: check the Deploys list before deploying by hand, so the same
+  commit isn't paid for twice.
 - Host new standalone apps outside this site, on Cloudflare Workers with
   static assets (free), in their own repository: for example the Lydian
   Chromatic Explorer (`davidpetry-cloud/Lydian-Chromatic-Explorer-`, live
