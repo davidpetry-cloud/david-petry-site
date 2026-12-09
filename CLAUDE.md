@@ -10,6 +10,15 @@
   book, Suno toolkit, art, photos, music) is all rights reserved. Record any
   new third-party code or assets in `THIRD-PARTY-NOTICES.md`.
 
+## Model choice
+
+- At the start of each task, say in one line which Claude model and effort
+  level fit it best, and why: Haiku (low) for quick one-line jobs, Sonnet
+  (medium) for everyday edits, merges and checklist updates, Opus (high)
+  for research-heavy writing, new features and security reviews. If the
+  current model is heavier or lighter than the task needs, suggest
+  switching.
+
 ## Security by default
 
 For all code: apply least privilege and defense in depth. Never commit
