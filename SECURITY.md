@@ -21,8 +21,20 @@ personal data.
 
 ## Reporting a vulnerability
 
-Please report security problems privately, not in a public issue:
+Spotted something that looks off? Thank you. I'd much rather hear about it quietly first than watch the whole neighbourhood find out.
 
-- Use **"Report a vulnerability"** under this repository's **Security** tab
-  (if private vulnerability reporting is enabled), or
-- contact David Petry through https://david-petry.netlify.app/.
+Please use GitHub's private vulnerability reporting: **[report it here](https://github.com/davidpetry-cloud/david-petry-site/security/advisories/new)**. Only I (and GitHub) can see what you send. No email address, no public issue, no fuss.
+
+A good report says what you found, where you found it, and how to make it happen again. Screenshots and rough notes are welcome; it doesn't need to be polished.
+
+### What's in scope
+
+This repository and the site at https://david-petry.netlify.app/.
+
+Other people's sites, and the services this project runs on (GitHub, Netlify, Cloudflare, npm and the like), are out of scope here; please report those to their owners.
+
+### What to expect
+
+Reports are welcome, and I'll credit you in the fix if you'd like (or keep you anonymous if you'd rather). Mistakes in the content itself, such as a wrong fact or a typo, aren't security problems: an ordinary issue is the right place for those.
+
+If private reporting isn't available to you for any reason, you can reach me through https://david-petry.netlify.app/ instead.
