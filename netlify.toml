@@ -8,6 +8,6 @@
 
 [[redirects]]
   from = "/*"
-  to = "https://david-petry.davidpetry.workers.dev/:splat"
+  to = "https://david-petry-site.davidpetry.workers.dev/:splat"
   status = 301
   force = true
