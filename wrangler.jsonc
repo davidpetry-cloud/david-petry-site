@@ -8,6 +8,10 @@
   // david-petry-site.davidpetry.workers.dev).
   "name": "david-petry-site",
   "compatibility_date": "2026-12-01",
+  // On purpose: the workers.dev address is the site's home, and preview
+  // links are how pull requests are checked. Stated so Wrangler doesn't warn.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",

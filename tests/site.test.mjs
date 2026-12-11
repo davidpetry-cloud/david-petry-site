@@ -135,6 +135,8 @@ test('Cloudflare publishes public/ only and uses the 404 page', async () => {
   const cfg = await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
   const json = JSON.parse(cfg.replace(/^\s*\/\/.*$/gm, ''));
   assert.equal(json.name, 'david-petry-site');
+  assert.equal(json.workers_dev, true);
+  assert.equal(json.preview_urls, true);
   assert.equal(json.assets.directory, './public');
   assert.equal(json.assets.not_found_handling, '404-page');
   assert.equal(json.assets.html_handling, 'auto-trailing-slash');
