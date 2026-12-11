@@ -55,7 +55,7 @@ it is already proven here: the Lydian Chromatic Explorer runs on it.
 
 ## Address
 
-New address: `https://david-petry.davidpetry.workers.dev/` (Cloudflare's
+New address: `https://david-petry-site.davidpetry.workers.dev/` (Cloudflare's
 free address; the name is set in `wrangler.jsonc`). A custom domain can be
 added later without changing the site.
 

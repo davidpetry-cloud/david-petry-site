@@ -4,7 +4,9 @@
 // public/404.html with status 404. Production deploys come from main;
 // other branches get preview builds.
 {
-  "name": "david-petry",
+  // Must match the Worker's name in Cloudflare (it sets the address:
+  // david-petry-site.davidpetry.workers.dev).
+  "name": "david-petry-site",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",

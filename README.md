@@ -93,7 +93,7 @@ after Netlify's monthly credit reset (David):
 3. Back in **Continuous deployment**, under **Build settings**, choose
    **Stop builds**, so merges to `main` never spend Netlify credits again.
 4. Check: opening https://david-petry.netlify.app/music should land on
-   https://david-petry.davidpetry.workers.dev/music.
+   https://david-petry-site.davidpetry.workers.dev/music.
 
 Before this repo existed the site was deployed by dragging a folder into
 Netlify Drop, which left no version history and no way to tell which local

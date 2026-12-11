@@ -37,7 +37,7 @@ A good report says what you found, where you found it, and how to make it happen
 
 ### What's in scope
 
-This repository and the site at https://david-petry.davidpetry.workers.dev/ (and the old address, https://david-petry.netlify.app/, which forwards there).
+This repository and the site at https://david-petry-site.davidpetry.workers.dev/ (and the old address, https://david-petry.netlify.app/, which forwards there).
 
 Other people's sites, and the services this project runs on (GitHub, Netlify, Cloudflare, npm and the like), are out of scope here; please report those to their owners.
 
@@ -45,4 +45,4 @@ Other people's sites, and the services this project runs on (GitHub, Netlify, Cl
 
 Reports are welcome, and I'll credit you in the fix if you'd like (or keep you anonymous if you'd rather). Mistakes in the content itself, such as a wrong fact or a typo, aren't security problems: an ordinary issue is the right place for those.
 
-If private reporting isn't available to you for any reason, you can reach me through https://david-petry.davidpetry.workers.dev/ instead. The same reporting link is listed at `/.well-known/security.txt`.
+If private reporting isn't available to you for any reason, you can reach me through https://david-petry-site.davidpetry.workers.dev/ instead. The same reporting link is listed at `/.well-known/security.txt`.
