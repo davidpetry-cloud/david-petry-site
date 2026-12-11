@@ -1,5 +1,5 @@
-# Draws art/score-back.svg and art/score-front.svg, and prints the divider path.
-# Run: python3 art/build-score.py art
+# Draws public/art/score-back.svg and public/art/score-front.svg, and prints the divider path.
+# Run: python3 art/build-score.py public/art
 import math, sys
 out = sys.argv[1]
 W, H, MID = 1200, 200, 100

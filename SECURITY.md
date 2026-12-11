@@ -2,11 +2,15 @@
 
 ## What protects this site
 
-Every page is served with a strict Content-Security-Policy (set in
-`netlify.toml`) plus `X-Frame-Options`, `X-Content-Type-Options`,
-`Referrer-Policy`, `Cross-Origin-Opener-Policy` and a `Permissions-Policy`
-that switches off the camera, microphone, location, payment and USB for
-every page.
+The site is served from Cloudflare, which publishes the `public/` folder
+only. Every page is served with a strict Content-Security-Policy (set in
+`public/_headers`) that starts from nothing (`default-src 'none'`) and
+allows only what each page needs, plus HTTPS-only (`Strict-Transport-Security`),
+`Referrer-Policy: no-referrer` (links out don't reveal where visitors came
+from), `X-Frame-Options`, `X-Content-Type-Options`,
+`Cross-Origin-Opener-Policy` and a `Permissions-Policy` that switches off
+the camera, microphone, location, payment and USB for every page. No other
+site may frame any page.
 
 | Page | Policy | What it means |
 |---|---|---|
@@ -14,7 +18,11 @@ every page.
 | Suno Prompt Toolkit | `default-src 'none'`; scripts: one inline loader pinned by SHA-256 hash, plus the `blob:` files it unpacks | Nothing is loaded from other sites: React, the runtime and the fonts are packed inside the page. The runtime needs `'unsafe-eval'` and inline styles, so its policy is necessarily looser than the other pages', but no outside or injected script can run. |
 
 Tested by injecting inline scripts, outside scripts and `onerror=`
-handlers, and by trying to send data out: all blocked on every page.
+handlers, and by trying to send data out: all blocked on every page. The
+automated tests (`tests/site.test.mjs`, run on every pull request) check
+every header value, load every page and the toolkit with no policy
+violations, confirm private files are never published, and fail when
+`security.txt` expires, so a protection can't quietly disappear.
 
 The site uses no cookies, accounts, analytics or trackers, and collects no
 personal data.
@@ -29,7 +37,7 @@ A good report says what you found, where you found it, and how to make it happen
 
 ### What's in scope
 
-This repository and the site at https://david-petry.netlify.app/.
+This repository and the site at https://david-petry.davidpetry.workers.dev/ (and the old address, https://david-petry.netlify.app/, which forwards there).
 
 Other people's sites, and the services this project runs on (GitHub, Netlify, Cloudflare, npm and the like), are out of scope here; please report those to their owners.
 
@@ -37,4 +45,4 @@ Other people's sites, and the services this project runs on (GitHub, Netlify, Cl
 
 Reports are welcome, and I'll credit you in the fix if you'd like (or keep you anonymous if you'd rather). Mistakes in the content itself, such as a wrong fact or a typo, aren't security problems: an ordinary issue is the right place for those.
 
-If private reporting isn't available to you for any reason, you can reach me through https://david-petry.netlify.app/ instead.
+If private reporting isn't available to you for any reason, you can reach me through https://david-petry.davidpetry.workers.dev/ instead. The same reporting link is listed at `/.well-known/security.txt`.

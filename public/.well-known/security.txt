@@ -1,0 +1,6 @@
+# Found a security problem on David Petry's site?
+# Please report it privately through GitHub; see the policy below.
+Contact: https://github.com/davidpetry-cloud/david-petry-site/security/advisories/new
+Expires: 2027-12-11T00:00:00.000Z
+Policy: https://github.com/davidpetry-cloud/david-petry-site/blob/main/SECURITY.md
+Preferred-Languages: en
