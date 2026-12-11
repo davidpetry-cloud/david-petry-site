@@ -1,0 +1,13 @@
+# The old address, david-petry.netlify.app, now forwards to the site's new
+# home on Cloudflare. Every path goes to the same path there with a
+# permanent (301) redirect, so old links land on the right page and search
+# engines learn the move. This branch is Netlify's production branch;
+# builds are stopped, so merges to main never spend Netlify credits.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "https://david-petry.davidpetry.workers.dev/:splat"
+  status = 301
+  force = true
