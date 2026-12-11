@@ -1,4 +1,5 @@
 # David Petry's site
+https://david-petry-site.davidpetry.workers.dev/
 
 Live at https://david-petry.davidpetry.workers.dev/ (Cloudflare Workers).
 
