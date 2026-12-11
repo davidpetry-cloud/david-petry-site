@@ -1,6 +1,6 @@
 # Instructions for working on David Petry's site
 
-Live at https://david-petry.davidpetry.workers.dev/ (Cloudflare Workers).
+Live at https://david-petry-site.davidpetry.workers.dev/ (Cloudflare Workers).
 Everything published lives in `public/`; nothing outside it goes online.
 
 - New pages use the design tokens in `site.css` and add no inline styles:
