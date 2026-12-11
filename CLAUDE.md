@@ -58,7 +58,10 @@ In this repo that means:
   but there is no credit budget to protect.
 - Never add Netlify config to `main`. The old address
   (`david-petry.netlify.app`) forwards to the new one from the
-  `netlify-redirect` branch only; see `README.md`.
+  `netlify-redirect` branch only; see `README.md`. The forwarding is live
+  and its Netlify deploy is locked: never unlock it or publish another
+  deploy there unless fixing the forwarding, and re-check
+  `/music` on the old address after any Netlify change.
 - Host new standalone apps outside this site, on Cloudflare Workers with
   static assets (free), in their own repository: for example the Lydian
   Chromatic Explorer (`davidpetry-cloud/Lydian-Chromatic-Explorer-`, live

@@ -82,18 +82,29 @@ and deploy.
 
 ### The old Netlify address
 
-`david-petry.netlify.app` forwards every page to the same page here, with a
-permanent (301) redirect, from the `netlify-redirect` branch. One-time setup
-after Netlify's monthly credit reset (David):
+**Status (11 December 2026): live.** `david-petry.netlify.app` forwards every
+page to the same page here, with a permanent (301) redirect. The rule is
+`netlify.toml` on the `netlify-redirect` branch (never on `main`). That
+branch was deployed to Netlify by hand, and the published deploy is locked
+(Netlify → Deploys → the published deploy → **Lock publishing**), so a build
+of `main` can't replace it with a "not found" page.
 
-1. Netlify → the site → **Project configuration → Build & deploy →
-   Continuous deployment → Branches and deploy contexts → Configure**: set
-   the **Production branch** to `netlify-redirect`, and save.
-2. **Deploys → Trigger deploy → Deploy site** (the one last deploy).
-3. Back in **Continuous deployment**, under **Build settings**, choose
-   **Stop builds**, so merges to `main` never spend Netlify credits again.
-4. Check: opening https://david-petry.netlify.app/music should land on
-   https://david-petry-site.davidpetry.workers.dev/music.
+Check: opening https://david-petry.netlify.app/music should land on
+https://david-petry-site.davidpetry.workers.dev/music.
+
+If the old address ever shows "Page not found" again, the lock was released
+or a newer deploy was published. To fix it (David, or a session with the
+Netlify connector):
+
+1. Check out `netlify-redirect` so only its two files are in the folder, and
+   deploy that folder to the Netlify site.
+2. Open the new deploy in Netlify and choose **Lock publishing**.
+3. Run the check above.
+
+Optional, to stop `main` spending Netlify credits at all: **Project
+configuration → Build & deploy → Continuous deployment → Build settings**,
+then **Stop builds**. While publishing is locked these builds can't go live,
+but they may still use credits.
 
 Before this repo existed the site was deployed by dragging a folder into
 Netlify Drop, which left no version history and no way to tell which local
