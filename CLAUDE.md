@@ -1,10 +1,14 @@
-# Instructions for working on david-petry.netlify.app
+# Instructions for working on David Petry's site
+
+Live at https://david-petry.davidpetry.workers.dev/ (Cloudflare Workers).
+Everything published lives in `public/`; nothing outside it goes online.
 
 - New pages use the design tokens in `site.css` and add no inline styles:
   no `<style>` blocks and no `style=""` attributes. Change the look in
   `site.css`.
-- The practice metronome is Dart in `metronome/`, compiled to `metronome.js`
-  with `sh metronome/build.sh`; don't edit `metronome.js` by hand.
+- The practice metronome is Dart in `metronome/`, compiled to
+  `public/metronome.js` with `sh metronome/build.sh`; don't edit it by hand.
+- Run `npm test` before every commit (Playwright, under the real headers).
 - Licensing (see `LICENSE`): the code is PolyForm Noncommercial 1.0.0 with a
   `Required Notice` line to keep intact; the content (writing, PDFs, prompt
   book, Suno toolkit, art, photos, music) is all rights reserved. Record any
@@ -34,30 +38,27 @@ Before merging any new screen, run the accessibility-review and
 security-review skills and fix what they find.
 
 In this repo that means:
-- The three hand-written pages run under a strict policy in `netlify.toml`:
-  `script-src 'self'`, `style-src 'self'`, `connect-src 'none'`. Put page
+- The three hand-written pages run under a strict policy in `public/_headers`:
+  `default-src 'none'`, `script-src 'self'`, `style-src 'self'`, `connect-src 'none'`. Put page
   scripts in `js/` files and wire events with `addEventListener`: never
   inline `<script>` blocks, `onclick=` attributes or `style=""`.
 - `suno-toolkit.html` is a self-unpacking bundle with its own policy. Its
-  one inline loader is pinned by SHA-256 hash in `netlify.toml`. If the
+  one inline loader is pinned by SHA-256 hash in `public/_headers` (and in
+  `tests/site.test.mjs`). If the
   toolkit is re-exported or its loader edited, recompute that hash, keep the
   loader setting `window.__resources` directly (not via an injected inline
   script), and re-test that it renders with no CSP violations.
 - See `SECURITY.md`.
 
-## Hosting budget
+## Hosting
 
-- Netlify is on the Free plan: each production deploy (every merge to
-  `main`) costs 15 of 300 monthly credits, and bandwidth costs credits too.
-  Deploy previews for pull requests are free. Batch site changes into as
-  few merges to `main` as possible.
-- When Netlify credits run out, keep building and testing here, push to a
-  branch, and open a pull request labelled `waiting for Netlify`. Don't
-  merge it: merging is what deploys. After the monthly credit reset, merge
-  the waiting pull requests together so they ship in one deploy.
-- If a merge to `main` isn't live within a few minutes, Netlify may have
-  missed it: check the Deploys list before deploying by hand, so the same
-  commit isn't paid for twice.
+- The site is on Cloudflare Workers with static assets (free; no deploy
+  credits): `wrangler.jsonc` publishes `public/`. Every merge to `main`
+  goes live; pull requests get free previews. Still batch related changes,
+  but there is no credit budget to protect.
+- Never add Netlify config to `main`. The old address
+  (`david-petry.netlify.app`) forwards to the new one from the
+  `netlify-redirect` branch only; see `README.md`.
 - Host new standalone apps outside this site, on Cloudflare Workers with
   static assets (free), in their own repository: for example the Lydian
   Chromatic Explorer (`davidpetry-cloud/Lydian-Chromatic-Explorer-`, live
@@ -90,7 +91,7 @@ Every visible change follows these; cite the source in the design.
 
 ## Security
 
-This follows David's Security Standard (step 1: documentation only). **Project type: Static website (Netlify).**
+This follows David's Security Standard (step 1: documentation only). **Project type: Static website (Cloudflare Workers).**
 
 The principle: layered security, stronger than most people think necessary, and invisible to users: no extra steps unless they truly protect someone. Integrity is the point: what people receive must be exactly what was sent (order a TV, get a TV, not an inflatable unicorn pool toy).
 

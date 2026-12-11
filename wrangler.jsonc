@@ -1,0 +1,15 @@
+// Cloudflare Workers configuration: a static site, no Worker script.
+// Cloudflare serves only public/ and applies public/_headers (the strict
+// security policy). /music serves music.html; a missing page shows
+// public/404.html with status 404. Production deploys come from main;
+// other branches get preview builds.
+{
+  "name": "david-petry",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "previews": {}
+}
