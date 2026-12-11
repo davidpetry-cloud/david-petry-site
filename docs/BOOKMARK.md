@@ -1,6 +1,6 @@
 # Bookmark: where the website stands
 
-**Saved:** 2026-12-09 · **Owner:** David Petry
+**Saved:** 2026-12-11 · **Owner:** David Petry
 **To resume:** open a new Claude Code session on this repo and say
 *"Read docs/BOOKMARK.md, then continue."*
 
@@ -10,50 +10,72 @@
 
 | What | Where |
 |---|---|
-| Website | https://david-petry.netlify.app (Netlify, Free plan) |
+| Website (Cloudflare Workers, free; every merge to `main` goes live) | https://david-petry-site.davidpetry.workers.dev/ |
+| Old address (Netlify), now forwarding | https://david-petry.netlify.app forwards every page to the same page above with a 301 |
 | Suno prompt book (PDF, 74 pages, December 2026 / Suno V6) | `/SUNO_prompt_book_David_Petry.pdf` |
 | Suno Prompt Toolkit (v5.0) | `/suno-toolkit.html` |
 | Drum Studio (separate repo, GitHub Pages) | https://davidpetry-cloud.github.io/drum-studio/; its own bookmark is `docs/BOOKMARK.md` there |
 
-## Netlify credits are out (December 2026)
+## Hosting, as it stands (11 December 2026)
 
-- **Don't merge to `main` until the monthly reset.** Every merge is a
-  production deploy (15 credits). The reset date is in Netlify →
-  Billing → Usage.
-- Finished work waits in pull requests labelled **`waiting for Netlify`**.
-  After the reset, merge them all together so they ship in one deploy.
-- **Waiting now:** #36 (CLAUDE.md rules: the credit workflow, model choice,
-  and this bookmark). It changes no pages.
-- Free deploy previews still build while credits are out, so changes can be
-  checked on a phone before they ship.
+- **Cloudflare:** the Worker is named `david-petry-site` (its name sets the
+  address, so it must match `wrangler.jsonc`). Settings: no build command,
+  deploy command `npx wrangler deploy`, root `/`. Merging to `main` published
+  automatically (checked after #41, #42 and #43).
+- **Netlify forwarding:** the rule is `netlify.toml` on the
+  `netlify-redirect` branch only, never on `main`. It was deployed by hand
+  from that branch and the published deploy is **locked** (Deploys → Lock
+  publishing). Never unlock it or publish another deploy there except to
+  fix the forwarding. After any Netlify change, check that
+  `david-petry.netlify.app/music` lands on the new site's `/music`.
+  The README has the fix steps if the old address ever shows "not found".
+- Netlify's production branch is still `main` and builds are not stopped, so
+  merges may still spend Netlify credits, but they can't go live while the
+  deploy is locked.
 
-## Done in this stretch (7–9 December 2026)
+## Done in this stretch (7–11 December 2026)
 
 | PR | What |
 |---|---|
-| #34 | Suno V6 edition. **Toolkit:** V6, v6-wild and v6-mini, Variety, Max Mode, plain-language edits, Edit Lyrics, Voices, Studio 2.0, Sounds and stems. Also 129 genre chips, six instrument groups, production chains, rhyme schemes and flow. 44px touch targets; axe clean. **Book:** 68 → 74 pages, with Ch18 (V6 platform) and Ch19 (new prompting tools); the cover shows name and site only. |
-| #35 | Toolkit: contrast fix on the selected nav number and removed a leftover "~120 characters" line. **Netlify never auto-deployed this merge;** it was deployed by hand from a Claude session with the Netlify connector. |
+| #34, #35 | Suno V6 prompt book (74 pages) and toolkit, plus a contrast fix and a leftover-line fix |
+| #36 | CLAUDE.md rules: model choice, the "waiting for Netlify" workflow, and the first bookmark |
+| #41 | The site's real address, `david-petry-site`, everywhere in the repo |
+| #42 | `wrangler.jsonc` states `workers_dev` and `preview_urls` explicitly |
+| #43 | README and CLAUDE.md: the forwarding is live and its deploy is locked |
 
-Sources for every Suno fact are listed in #34's description and in the book
-(Suno blog, help centre and release notes, checked 7 Dec 2026).
+Nothing is waiting in any open pull request. The "waiting for Netlify"
+workflow in CLAUDE.md no longer applies to merges, since the site isn't on
+Netlify.
 
-## Open questions and follow-ups
+## Open follow-ups (David)
 
-- **Netlify auto-deploy:** confirm in Netlify → Project configuration →
-  Build & deploy → Continuous deployment that the repo is linked and the
-  production branch is `main` (it skipped #35).
-- **Optional:** Netlify adds a hidden "hosted on Netlify" comment and
-  shortens `.html` links (Pretty URLs). Harmless; switch off under Build &
-  deploy → Post processing if unwanted.
+- **GitHub "Website" field:** still shows the Netlify address. Set it to the
+  Cloudflare address (gear next to "About" on the repo page). Claude can't
+  change repository settings.
+- **Cloudflare build token:** the site shares the Lydian Chromatic Explorer's
+  token. Create one for this site so revoking one never breaks the other.
+- **Optional:** in Netlify, choose Stop builds so merges to `main` stop using
+  credits at all.
+- **GitHub security settings** (David changes these; Claude can't):
+  - this repo's "Protect main" ruleset has no pull-request rule;
+  - private vulnerability reporting is off here;
+  - in Drum Studio, the ruleset targets no branch, and Dependabot security
+    updates are off.
 - **Optional:** the home page hides two of its five proof stats below 900px
   wide (including "74 pages"). This is a deliberate rule in `site.css`;
   revisit if you want all five on phones.
+- **Known and harmless:** `npm test` has one local-only failure ("every page
+  and the toolkit load…": a 404 on `/suno-toolkit` in the local test server).
+  It fails the same way on untouched `main`, and CI passes.
 - **From Drum Studio's list:** live-sound details for the website (where you
   run sound, what you handle).
 
-## Session environment
+## Working notes
 
-The "David Petry sites" cloud environment allows these hosts: suno.com,
-help.suno.com, david-petry.netlify.app and netlify-mcp.netlify.app (the last
-for deploying by hand). The user's checklist page tracks the "when you're
-back" jobs.
+- The tests pin a Playwright version that can't find its own browser in cloud
+  sessions. Run them with a small launcher that points Playwright at the
+  installed Chromium, and run the test files by name (`tests/*.test.mjs`),
+  not `tests/*.mjs`, which also starts a server and never exits.
+- Restart the working branch from `origin/main` after each merge (GitHub
+  deletes merged branches).
+- The user's checklist page tracks the "when you're back" jobs.
