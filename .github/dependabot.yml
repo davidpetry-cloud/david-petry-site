@@ -7,3 +7,13 @@ updates:
     directory: "/metronome"
     schedule:
       interval: "weekly"
+
+  # The test tools (Playwright) and the GitHub Actions the tests run on.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

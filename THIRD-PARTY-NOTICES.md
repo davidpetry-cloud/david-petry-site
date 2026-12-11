@@ -5,6 +5,13 @@ This site's own code and content are licensed as described in `LICENSE`
 content). It also uses the third-party components below, which keep their
 own licences. Those licences apply only to these components.
 
+## Test tools (not published): Apache License 2.0
+
+The tests use [Playwright](https://github.com/microsoft/playwright)
+(Microsoft, Apache License 2.0), pinned in `package.json` and
+`package-lock.json`. It runs only in development and in GitHub Actions;
+nothing from it is part of the published site in `public/`.
+
 ## Fonts: SIL Open Font License 1.1
 
 Self-hosted from `fonts/` (and embedded in `suno-toolkit.html`). The full

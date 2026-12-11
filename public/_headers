@@ -1,0 +1,30 @@
+# Security headers, read by Cloudflare (Workers static assets). Rules apply
+# in file order. Every page: nothing loads unless allowed
+# (default-src 'none'), then only this site's own scripts, styles, images
+# and fonts; no inline code runs; the page can't send data anywhere
+# (connect-src 'none'); no other site may frame it; links out don't say
+# where the visitor came from; browsers keep to HTTPS. tests/site.test.mjs
+# checks every value.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+# The Suno toolkit unpacks itself, so it has its own policy: its one inline
+# loader is pinned by SHA-256 hash. If the toolkit is re-exported, recompute
+# the hash (see CLAUDE.md). These rules come after /* so they replace its
+# policy instead of joining it.
+/suno-toolkit
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-H17TXzk+pAbJsWO6df6D5/uuMuT5qjyToDv5xSrFNJA=' blob: 'unsafe-eval'; style-src 'unsafe-inline'; font-src blob: data:; img-src 'self' data: blob:; connect-src 'self' blob: data:; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/suno-toolkit.html
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-H17TXzk+pAbJsWO6df6D5/uuMuT5qjyToDv5xSrFNJA=' blob: 'unsafe-eval'; style-src 'unsafe-inline'; font-src blob: data:; img-src 'self' data: blob:; connect-src 'self' blob: data:; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
