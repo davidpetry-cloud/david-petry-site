@@ -64,6 +64,25 @@ In this repo that means:
   at https://lydian-chromatic-explorer.davidpetry.workers.dev/, linked from
   the exercises page). Link to them from here in a regular site update.
 
+## UX and UI protocols (David, 2026-12-11)
+
+Every visible change follows these; cite the source in the design.
+- **Accessibility:** WCAG 2.2 AA, with text contrast of at least 5:1;
+  full keyboard use with visible focus; screen-reader names for every
+  control; nothing conveyed by colour alone.
+- **Human-centred and the senses:** honour reduced-motion settings (all
+  parallax, tilts and animation off); sound only after a press; touch
+  targets at least 24 px (WCAG 2.5.8), aiming for 44 px (Apple HIG,
+  WCAG 2.5.5 AAA); nothing flashes more than 3 times a second (WCAG 2.3.1).
+- **Usability:** Nielsen's 10 heuristics (visible status, recognition over
+  recall, consistency, error prevention); Norman's principles (affordances,
+  signifiers, feedback, mapping); Gestalt grouping; progressive disclosure
+  and low cognitive load: decoration never competes with reading.
+- **Craft:** consistency and learnability across pages; one design-token
+  system in `site.css`; performance is UX (light textures, fast on phones).
+- **Process:** a concise list before building; a mockup when the look is
+  David's to decide; accessibility-review and security-review before merge.
+
 ## Music theory content
 
 - Cite a source for every music-theory claim, and where sources disagree,
