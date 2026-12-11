@@ -56,11 +56,8 @@ Netlify.
   token. Create one for this site so revoking one never breaks the other.
 - **Optional:** in Netlify, choose Stop builds so merges to `main` stop using
   credits at all.
-- **GitHub security settings** (David changes these; Claude can't):
-  - this repo's "Protect main" ruleset has no pull-request rule;
-  - private vulnerability reporting is off here;
-  - in Drum Studio, the ruleset targets no branch, and Dependabot security
-    updates are off.
+- **GitHub security settings:** David's checklist page tracks them. Claude
+  can't change repository settings, so flag any that look off.
 - **Optional:** the home page hides two of its five proof stats below 900px
   wide (including "74 pages"). This is a deliberate rule in `site.css`;
   revisit if you want all five on phones.
