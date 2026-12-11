@@ -1,9 +1,8 @@
 # David Petry's site
 https://david-petry-site.davidpetry.workers.dev/
 
+Live at
 https://david-petry-site.davidpetry.workers.dev/
-
-Live at https://david-petry.davidpetry.workers.dev/ (Cloudflare Workers).
 
 Personal site — AI implementation consulting, music education, and a
 projects section covering shipped software.
