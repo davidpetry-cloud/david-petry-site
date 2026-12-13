@@ -207,3 +207,75 @@ test('no tilt on phones', async () => {
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.hero-aside')).transform), 'none');
   await page.done();
 });
+
+test('LEDs light as their sections arrive', async () => {
+  const page = await open('/');
+  const lit = () => page.evaluate(() => document.querySelector('#services .section-label').classList.contains('is-lit'));
+  assert.equal(await lit(), false);
+  await page.evaluate(() => document.querySelector('#services').scrollIntoView({ behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  assert.equal(await lit(), true);
+  await page.done();
+});
+
+const needle = (page) => page.evaluate(() => getComputedStyle(document.querySelector('.vu-needle')).transform);
+
+test('reduced motion: LEDs already lit and the needle still', async () => {
+  const page = await open('/', { reduced: true });
+  const unlit = await page.evaluate(() => [...document.querySelectorAll('.section-label')]
+    .filter((e) => e.getBoundingClientRect().height > 0 && !e.classList.contains('is-lit')).length);
+  assert.equal(unlit, 0);
+  const rest = await needle(page);
+  for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 600); await page.waitForTimeout(16); }
+  assert.equal(await needle(page), rest);
+  await page.done();
+});
+
+test('the VU needle swings with scrolling and settles back', async () => {
+  const page = await open('/');
+  const rest = await needle(page);
+  let moved = false;
+  for (let i = 0; i < 10 && !moved; i++) {
+    await page.mouse.wheel(0, 500);
+    await page.waitForTimeout(30);
+    moved = (await needle(page)) !== rest;
+  }
+  assert.ok(moved, 'needle moved while scrolling');
+  await page.waitForTimeout(1500);
+  assert.equal(await needle(page), rest);
+  await page.done();
+});
+
+test('the VU meter and fader are hidden from screen readers', async () => {
+  const page = await open('/');
+  const r = await page.evaluate(() => ['.vu', '.fader'].map((q) => document.querySelector(q)?.getAttribute('aria-hidden')));
+  assert.deepEqual(r, ['true', 'true']);
+  await page.done();
+});
+
+test('the fader cap travels with the page', async () => {
+  const page = await open('/');
+  const cap = () => page.evaluate(() => document.querySelector('.fader-cap').getBoundingClientRect().top);
+  const a = await cap();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  assert.ok((await cap()) > a + 50, 'cap moved down');
+  await page.done();
+});
+
+test('a card knob turns on keyboard focus', async () => {
+  const page = await open('/');
+  const img = () => page.evaluate(() => getComputedStyle(document.querySelector('.project-card')).backgroundImage);
+  const a = await img();
+  await page.focus('.project-card a');
+  await page.waitForTimeout(100);
+  assert.notEqual(await img(), a);
+  await page.done();
+});
+
+test('LEDs fade once, never flash', async () => {
+  const page = await open('/');
+  const n = await page.evaluate(() => getComputedStyle(document.querySelector('.section-label'), '::before').animationIterationCount);
+  assert.notEqual(n, 'infinite');
+  await page.done();
+});

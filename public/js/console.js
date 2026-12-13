@@ -25,6 +25,28 @@
   function onScroll() {
     if (!queued) { queued = true; requestAnimationFrame(frame); }
   }
+  // Each section label's LED lights when its section comes into view, and
+  // stays lit. With reduced motion (or an old browser) they are all lit.
+  var labels = [].slice.call(document.querySelectorAll('.section-label'));
+  function lightAll() { labels.forEach(function (l) { l.classList.add('is-lit'); }); }
+  if (still.matches || !('IntersectionObserver' in window)) lightAll();
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.__label.classList.add('is-lit');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.3 });
+    labels.forEach(function (l) {
+      var section = l.closest('section') || l.parentElement;
+      // A section taller than the screen can never be 30% in view; watch the label then.
+      var target = section.offsetHeight > window.innerHeight * 3 ? l : section;
+      target.__label = l;
+      io.observe(target);
+    });
+  }
+
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   onScroll();

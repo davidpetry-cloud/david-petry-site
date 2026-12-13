@@ -3114,3 +3114,82 @@ main::before {
   }
   .hero-aside:hover, .hero-aside:focus-within { transform: none; }
 }
+
+/* LEDs: dark until their section arrives, then they light with one fade */
+html.console-js .section-label:not(.is-lit)::before { background: var(--led-off); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .section-label::before { transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
+}
+
+/* Knobs turn a notch when their card is pointed at or focused */
+@media (prefers-reduced-motion: no-preference) {
+  .service-card:is(:hover, :focus-within), .project-card:is(:hover, :focus-within),
+  .cred-card:is(:hover, :focus-within), .edu-card:is(:hover, :focus-within),
+  .lesson-card:is(:hover, :focus-within), .ed-card:is(:hover, :focus-within),
+  .eng-card:is(:hover, :focus-within) { --knob-cur: var(--knob-img-turn); }
+}
+
+/* VU meter in the hero: the needle swings with scroll speed (--speed, set by
+   js/console.js) and falls back when scrolling stops. Decorative. */
+.vu {
+  position: relative;
+  height: 64px;
+  margin: 0 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120px 90px at 50% 112%, transparent 58%, var(--meter-r) 58.5% 61%, transparent 61.5%) 0 0 / 100% 100% no-repeat,
+    radial-gradient(120px 90px at 50% 112%, transparent 58%, var(--meter-g) 58.5% 61%, transparent 61.5%) 0 0 / 68% 100% no-repeat,
+    var(--tape);
+  box-shadow: inset 0 2px 4px var(--panel-lo);
+}
+.vu-needle {
+  position: absolute;
+  left: 50%; bottom: -6px;
+  width: 2px; height: 60px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--amber);
+  transform-origin: 50% 100%;
+  transform: rotate(calc(-40deg + var(--speed, 0) * 80deg));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vu-needle { transition: transform .6s var(--ease); }
+}
+.vu-label {
+  position: absolute; left: 10px; top: 6px;
+  font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.16em;
+  color: var(--muted2);
+}
+
+/* Fader: the scroll indicator is a fader cap in a slot (right edge on wide
+   screens, along the top on phones). Decorative; the page scroll bar and
+   back-to-top stay the real controls. */
+.scroll-progress { display: none; }
+.fader {
+  position: fixed;
+  z-index: 1002;
+  pointer-events: none;
+  right: 10px; top: calc(var(--nav-h) + 40px); bottom: 40px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--bg3);
+  box-shadow: inset 0 1px 2px var(--panel-lo);
+}
+.fader-cap {
+  position: absolute;
+  left: -5px; width: 16px; height: 24px;
+  top: calc(var(--scroll, 0) * (100% - 24px));
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--amber) 0 0) 50% 50% / 100% 2px no-repeat,
+    linear-gradient(180deg, var(--panel-hi), transparent 60%),
+    var(--panel);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 2px 4px var(--panel-lo);
+}
+@media (max-width: 700px) {
+  .fader { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 4px; border-radius: 0; }
+  .fader-cap { top: -4px; left: calc(var(--scroll, 0) * (100% - 24px)); width: 24px; height: 12px; }
+}
