@@ -92,3 +92,70 @@ test('every text is 5:1 in both themes', async () => {
   }
   assert.deepEqual(bad, []);
 });
+
+test('cards are console panels with screws and a knob', async () => {
+  for (const theme of ['dark', 'light']) {
+    const page = await open('/', { theme });
+    const r = await page.evaluate(() => ['.project-card', '.service-card', '.lesson-card', '.cred-card', '.edu-card'].map((q) => {
+      const cs = getComputedStyle(document.querySelector(q));
+      return { q, shadow: cs.boxShadow, image: cs.backgroundImage };
+    }));
+    for (const c of r) {
+      assert.match(c.shadow, /inset/, `${theme} ${c.q} bevel`);
+      assert.ok(c.shadow.split(/,(?![^()]*\))/).length >= 3, `${theme} ${c.q} layered shadow`);
+      assert.match(c.image, /data:image\/svg\+xml/, `${theme} ${c.q} screws and knob`);
+    }
+    await page.done();
+  }
+});
+
+test('section labels are scribble strips with an LED', async () => {
+  const page = await open('/');
+  await withMeasure(page);
+  const res = await page.evaluate(() => {
+    const el = [...document.querySelectorAll('.section-label')].find((e) => e.getBoundingClientRect().height > 0);
+    const cs = getComputedStyle(el), led = getComputedStyle(el, '::before');
+    return { radius: parseFloat(cs.borderTopLeftRadius), bg: SpecMeasure.parseColor(cs.backgroundColor).a,
+      ledW: parseFloat(led.width), ledR: led.borderRadius };
+  });
+  assert.ok(res.radius <= 4, `tape corners, got ${res.radius}`);
+  assert.equal(res.bg, 1, 'tape is opaque');
+  assert.ok(res.ledW >= 6);
+  assert.equal(res.ledR, '50%');
+  await page.done();
+});
+
+test('stat boxes have an LED meter', async () => {
+  const page = await open('/');
+  const m = await page.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector('.proof-stat'), '::before');
+    return { content: cs.content, image: cs.backgroundImage, h: parseFloat(cs.height) };
+  });
+  assert.notEqual(m.content, 'none');
+  assert.match(m.image, /linear-gradient/);
+  assert.ok(m.h > 0 && m.h <= 6, String(m.h));
+  await page.done();
+});
+
+test('decorative textures stay faint', async () => {
+  const page = await open('/');
+  const op = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--grain-op')));
+  assert.ok(op <= 0.06);
+  await page.done();
+});
+
+test('buttons stay big enough to press', async () => {
+  const page = await open('/');
+  const small = await page.evaluate(() => [...document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta')]
+    .filter((e) => e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 44).map((e) => e.textContent.trim()));
+  assert.deepEqual(small, []);
+  await page.done();
+});
+
+test('no sideways scroll at 320 px', async () => {
+  for (const theme of ['dark', 'light']) {
+    const page = await open('/', { theme, width: 320, height: 640 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, theme);
+    await page.done();
+  }
+});
