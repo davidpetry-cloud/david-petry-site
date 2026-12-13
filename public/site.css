@@ -2946,6 +2946,9 @@ h1:not(.hero-name) em {
 /* Closing section of the music page: centred, quieter text */
 .closing { text-align: center; }
 .closing p { margin: 0 auto 24px; color: var(--muted2); }
+/* The 404 page's link row: main text colour, well clear of 5:1 over the
+   glows and textures behind it */
+.closing .closing-links { color: var(--text); }
 
 
 /* ============================================================
