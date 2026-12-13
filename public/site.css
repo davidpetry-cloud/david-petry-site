@@ -3198,3 +3198,65 @@ html.console-js .section-label:not(.is-lit)::before { background: var(--led-off)
   .fader { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 4px; border-radius: 0; }
   .fader-cap { top: -4px; left: calc(var(--scroll, 0) * (100% - 24px)); width: 24px; height: 12px; }
 }
+
+/* ============================================================
+   SPEC MODE (David, 2026-12-13): a "solo" switch in the nav lays a
+   designer's blueprint over the page. Marks are drawn by js/spec-mode.js
+   and positioned with CSS custom properties; nothing here takes focus.
+   ============================================================ */
+.spec-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex-shrink: 0; min-width: 44px; min-height: 44px; padding: 0 10px; margin-left: 8px;
+  border: 1px solid var(--line-2); border-radius: var(--radius);
+  background: transparent; color: var(--text);
+  font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  cursor: pointer;
+}
+.spec-toggle::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--led-off);
+}
+.spec-toggle[aria-pressed="true"] { border-color: var(--spec-ink); color: var(--spec-ink); }
+.spec-toggle[aria-pressed="true"]::before { background: var(--spec-ink); box-shadow: 0 0 6px var(--spec-ink); }
+.spec-toggle:hover { border-color: var(--amber); }
+.spec-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.mini-links .spec-toggle { margin-left: 4px; }
+.spec-layer {
+  position: absolute; top: 0; left: 0; z-index: 900;
+  width: 100%; height: var(--doc-h, 100%);
+  overflow: hidden; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, var(--spec-line) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(90deg, var(--spec-line) 0 1px, transparent 1px 8px);
+}
+.spec-layer-fixed { position: fixed; height: 100%; z-index: 1001; background: none; }
+.spec-mark, .spec-box { position: absolute; top: 0; left: 0; translate: var(--x) var(--y); }
+.spec-mark {
+  padding: 2px 5px; border: 1px solid var(--spec-ink); border-radius: 2px;
+  background: var(--surface); color: var(--spec-ink);
+  font: 600 11px/1.3 var(--mono); white-space: nowrap;
+}
+.spec-mark[data-kind="name"] { border-style: dashed; }
+.spec-box { width: var(--w); height: var(--h); outline: 1px dashed var(--spec-ink); }
+.spec-legend {
+  position: fixed; left: 16px; bottom: 16px; z-index: 950;
+  max-width: min(340px, calc(100vw - 32px)); padding: 14px 16px;
+  border: 1px solid var(--spec-ink); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+  font-size: var(--fs-sm);
+}
+.spec-legend-title { margin: 0 0 6px; color: var(--spec-ink); font: 600 12px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.spec-legend ul { margin: 0 0 10px; padding-left: 18px; }
+.spec-legend li { margin: 2px 0; }
+.spec-off {
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--radius);
+  background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.spec-off:hover { border-color: var(--spec-ink); }
+.spec-off:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+/* On phones the legend is a compact bar, so it covers little of the page */
+@media (max-width: 600px) {
+  .spec-legend { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; }
+  .spec-legend ul { display: none; }
+  .spec-legend-title { margin: 0; flex: 1; }
+}

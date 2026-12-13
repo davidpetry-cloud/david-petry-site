@@ -329,3 +329,114 @@ test('the metronome is a console module', async () => {
   assert.match(r.bg, /data:image\/svg/);
   await page.done();
 });
+
+// ---- Spec mode -------------------------------------------------------
+const specOn = async (page) => { await page.click('#specToggle'); await page.waitForSelector('.spec-layer .spec-mark'); };
+
+test('Spec mode is off by default and turns on', async () => {
+  const page = await open('/');
+  assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'false');
+  assert.equal(await page.$('.spec-layer'), null);
+  await specOn(page);
+  assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'true');
+  assert.ok(await page.$$eval('.spec-layer .spec-mark', (m) => m.length) > 5);
+  assert.equal(await page.getAttribute('.spec-layer', 'aria-hidden'), 'true');
+  assert.ok(await page.isVisible('.spec-legend[role="region"][aria-label="Spec mode legend"]'));
+  assert.deepEqual(page.errors, []);
+  await page.done();
+});
+
+test('no ✗ ships', async () => {
+  for (const theme of ['dark', 'light']) for (const path of PAGES) {
+    const page = await open(path, { theme, reduced: true });
+    await specOn(page);
+    const bad = await page.$$eval('.spec-mark', (m) => m.map((x) => x.textContent).filter((t) => t.includes('✗')));
+    assert.deepEqual(bad, [], `${theme} ${path}`);
+    await page.done();
+  }
+});
+
+test('Spec marks are honest', async () => {
+  const page = await open('/', { reduced: true });
+  await specOn(page);
+  const r = await page.evaluate(() => {
+    const btn = document.querySelector('.btn-primary');
+    const box = btn.getBoundingClientRect();
+    const size = document.querySelector(`.spec-mark[data-kind="size"][data-for="${btn.dataset.specId}"]`).textContent;
+    const h1 = document.querySelector('h1');
+    const con = document.querySelector(`.spec-mark[data-kind="contrast"][data-for="${h1.dataset.specId}"]`).textContent;
+    return { size, w: Math.round(box.width), h: Math.round(box.height), con, ratio: SpecMeasure.textContrast(h1).ratio };
+  });
+  assert.ok(r.size.includes(`${r.w} × ${r.h}`) && r.size.includes('✓'), r.size);
+  assert.ok(r.con.startsWith(r.ratio.toFixed(1) + ' : 1'), `${r.con} vs ${r.ratio}`);
+  await page.done();
+});
+
+test('Spec mode re-measures when the theme changes', async () => {
+  const page = await open('/', { reduced: true });
+  await specOn(page);
+  const mark = () => page.evaluate(() => document.querySelector(
+    `.spec-mark[data-kind="contrast"][data-for="${document.querySelector('h1').dataset.specId}"]`).textContent);
+  const before = await mark();
+  await page.click('#themeToggle');
+  await page.waitForFunction((b) => document.querySelector(
+    `.spec-mark[data-kind="contrast"][data-for="${document.querySelector('h1').dataset.specId}"]`)?.textContent !== b, before);
+  const after = await mark();
+  assert.notEqual(after, before);
+  assert.match(after, /✓/);
+  await page.done();
+});
+
+test('keyboard: Escape turns Spec mode off and returns focus', async () => {
+  const page = await open('/');
+  await specOn(page);
+  await page.focus('.spec-legend button');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'false');
+  assert.equal(await page.$('.spec-layer'), null);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'specToggle');
+  assert.equal(await page.$$eval('.spec-mark', (m) => m.length), 0);
+  await page.done();
+});
+
+test('Spec mode works without storage', async () => {
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+  const page = await ctx.newPage();
+  const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(server.url + '/', { waitUntil: 'networkidle' });
+  await specOn(page);
+  assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'true');
+  await page.click('.spec-legend button');
+  assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'false');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('Spec mode is remembered between pages', async () => {
+  const page = await open('/');
+  await specOn(page);
+  await page.goto(server.url + '/music', { waitUntil: 'networkidle' });
+  assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'true');
+  await page.waitForSelector('.spec-layer .spec-mark');
+  await page.done();
+});
+
+test('Spec mode fits a 320 px phone', async () => {
+  for (const path of PAGES) {
+    const page = await open(path, { width: 320, height: 640, reduced: true });
+    await specOn(page);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
+    await page.done();
+  }
+});
+
+test('the Spec switch is at least 44 px tall on every page', async () => {
+  for (const path of PAGES) for (const width of [1280, 390]) {
+    const page = await open(path, { width });
+    const box = await page.locator('#specToggle').boundingBox();
+    assert.ok(box && box.height >= 44 && box.width >= 44, `${path} ${width}: ${JSON.stringify(box)}`);
+    assert.equal(await page.getAttribute('#specToggle', 'aria-label'), 'Spec mode: show design annotations');
+    await page.done();
+  }
+});
