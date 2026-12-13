@@ -279,3 +279,53 @@ test('LEDs fade once, never flash', async () => {
   assert.notEqual(n, 'infinite');
   await page.done();
 });
+
+test('the console reaches every page', async () => {
+  for (const path of ['/music', '/drum-exercises', '/no-such-page']) {
+    const page = await open(path, { reduced: true });
+    const r = await page.evaluate(() => {
+      const label = [...document.querySelectorAll('.section-label')].find((el) => el.offsetParent);
+      const led = label ? getComputedStyle(label, '::before') : null;
+      return {
+        fader: !!document.querySelector('.fader[aria-hidden="true"]'),
+        script: [...document.scripts].some((s) => /\/js\/console\.js$/.test(s.src)),
+        js: document.documentElement.classList.contains('console-js'),
+        led: led ? led.content !== 'none' && led.backgroundColor !== 'rgba(0, 0, 0, 0)' : true,
+      };
+    });
+    assert.deepEqual(r, { fader: true, script: true, js: true, led: true }, path);
+    assert.deepEqual(page.errors, [], path);
+    await page.done();
+  }
+});
+
+test('music cards are panels with screws and a knob', async () => {
+  const page = await open('/music');
+  for (const sel of ['.ed-card', '.eng-card']) {
+    const bg = await page.$eval(sel, (el) => getComputedStyle(el).backgroundImage);
+    assert.ok((bg.match(/data:image\/svg/g) || []).length >= 4, sel + ': ' + bg.slice(0, 80));
+  }
+  await page.done();
+});
+
+test('exercise rows stay plain', async () => {
+  const page = await open('/drum-exercises');
+  const r = await page.$eval('.ex-item', (el) => ({
+    bg: getComputedStyle(el).backgroundImage,
+    before: getComputedStyle(el, '::before').content,
+  }));
+  assert.doesNotMatch(r.bg, /data:image\/svg/);
+  assert.ok(r.before === 'none' || r.before === 'normal' || r.before === '""', r.before);
+  await page.done();
+});
+
+test('the metronome is a console module', async () => {
+  const page = await open('/drum-exercises');
+  const r = await page.$eval('.metro', (el) => ({
+    shadow: getComputedStyle(el).boxShadow,
+    bg: getComputedStyle(el).backgroundImage,
+  }));
+  assert.match(r.shadow, /inset/);
+  assert.match(r.bg, /data:image\/svg/);
+  await page.done();
+});

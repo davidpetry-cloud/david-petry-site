@@ -2962,7 +2962,7 @@ h1:not(.hero-name) em {
     var(--screw-img) left 10px bottom 10px / 8px no-repeat,
     var(--screw-img) right 10px bottom 10px / 8px no-repeat;
 }
-.proof-stat, .pillar, .principle, .contact-link, .cta-band, .projects-note {
+.proof-stat, .pillar, .principle, .contact-link, .cta-band, .projects-note, .metro {
   --deco:
     var(--screw-img) left 10px top 10px / 8px no-repeat,
     var(--screw-img) right 10px top 10px / 8px no-repeat,
@@ -2970,7 +2970,8 @@ h1:not(.hero-name) em {
     var(--screw-img) right 10px bottom 10px / 8px no-repeat;
 }
 .proof-stat, .service-card, .project-card, .cred-card, .edu-card, .lesson-card,
-.pillar, .principle, .contact-link, .cta-band, .projects-note, .hero-drum.is-ready {
+.pillar, .principle, .contact-link, .cta-band, .projects-note, .hero-drum.is-ready,
+.ed-card, .eng-card, .metro {
   border-radius: var(--r-sm);
   background:
     var(--deco),
@@ -2985,7 +2986,8 @@ h1:not(.hero-name) em {
     var(--shadow);
 }
 .proof-stat:hover, .service-card:hover, .project-card:hover, .cred-card:hover,
-.edu-card:hover, .lesson-card:hover, .pillar:hover, .principle:hover, .contact-link:hover {
+.edu-card:hover, .lesson-card:hover, .pillar:hover, .principle:hover, .contact-link:hover,
+.ed-card:hover, .eng-card:hover {
   background:
     var(--deco),
     radial-gradient(420px circle at var(--mx, 50%) var(--my, -400px), var(--spot), transparent 60%),
@@ -2993,6 +2995,9 @@ h1:not(.hero-name) em {
     var(--card-hover);
 }
 .hero-drum.is-ready { padding: 18px 18px 14px; border: 1px solid var(--line); }
+/* The metronome is a console module: its inner amber frame follows the
+   squarer panel corner */
+.metro::before { border-radius: 2px; }
 /* Panels are rectangular hardware: one corner radius for all of them */
 .project-card:nth-child(n), .hero-aside { border-radius: var(--r-sm); }
 @media (min-width: 1024px) {
