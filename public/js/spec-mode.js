@@ -159,8 +159,20 @@
   }
 
   btn.addEventListener('click', function () { set(btn.getAttribute('aria-pressed') !== 'true'); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && layer) { set(false); btn.focus(); }
+  // Escape turns Spec mode off, but an open menu closes first. This runs in
+  // the capture phase, before the menu's own handler closes it.
+  addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !layer) return;
+    if (document.querySelector('[aria-expanded="true"]')) return;
+    set(false); btn.focus();
+  }, true);
+  // WCAG 2.4.11: if focus lands behind the legend, scroll it clear.
+  document.addEventListener('focusin', function (e) {
+    if (!legend || legend.contains(e.target)) return;
+    var a = e.target.getBoundingClientRect(), l = legend.getBoundingClientRect();
+    if (a.left < l.right && l.left < a.right && a.top < l.bottom && l.top < a.bottom) {
+      scrollBy({ top: a.bottom - l.top + 16, behavior: 'instant' });
+    }
   });
   addEventListener('resize', redraw);
   // Theme colours may ease in over a few hundred ms: measure again after.

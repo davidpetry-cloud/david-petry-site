@@ -452,3 +452,35 @@ test('the console stays light: new CSS and JS under 15 KB gzip', async () => {
   const total = js + (await g('public/site.css')) - base;
   assert.ok(total <= 15 * 1024, `${total} bytes`);
 });
+
+test('the Spec legend never hides the focused control (WCAG 2.4.11)', async () => {
+  const page = await open('/', { reduced: true });
+  await specOn(page);
+  const r = await page.evaluate(async () => {
+    const el = document.querySelector('.hero .btn-primary') || document.querySelector('.btn-primary');
+    const leg = document.querySelector('.spec-legend').getBoundingClientRect();
+    // Park the button behind the legend, then focus it as Tab would.
+    scrollBy(0, el.getBoundingClientRect().top - (leg.top + 10));
+    const before = el.getBoundingClientRect();
+    el.focus();
+    await new Promise((res) => setTimeout(res, 100));
+    const b = el.getBoundingClientRect();
+    const overlap = (a) => a.left < leg.right && leg.left < a.right && a.top < leg.bottom && leg.top < a.bottom;
+    return { hiddenBefore: overlap(before), hiddenAfter: overlap(b) };
+  });
+  assert.equal(r.hiddenBefore, true, 'test setup: the button starts behind the legend');
+  assert.equal(r.hiddenAfter, false);
+  await page.done();
+});
+
+test('Escape closes the open phone menu before Spec mode', async () => {
+  const page = await open('/', { width: 390, height: 844, reduced: true });
+  await specOn(page);
+  await page.click('#navToggle');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'true');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'navToggle');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'false');
+  await page.done();
+});
