@@ -88,8 +88,10 @@
     }
 
     // The fixed depth layers sit between the page colour and the content.
-    ['::before', '::after'].forEach(function (p) {
-      var cs = getComputedStyle(document.body, p);
+    var main = document.querySelector('main');
+    [[document.body, '::before'], [document.body, '::after'], [main, '::before']].forEach(function (l) {
+      if (!l[0]) return;
+      var cs = getComputedStyle(l[0], l[1]);
       if (cs.content === 'none' || cs.display === 'none' || parseFloat(cs.opacity) === 0) return;
       var stops = imageStops(cs.backgroundImage);
       if (stops === null) { measurable = false; return; }

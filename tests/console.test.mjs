@@ -159,3 +159,51 @@ test('no sideways scroll at 320 px', async () => {
     await page.done();
   }
 });
+
+// The computed transform of a fixed background layer.
+const layerTransforms = (page) => page.evaluate(() => ({
+  far: getComputedStyle(document.body, '::before').transform,
+  mid: getComputedStyle(document.querySelector('main'), '::before').transform,
+}));
+
+test('depth layers move at different speeds', async () => {
+  const page = await open('/');
+  const a = await layerTransforms(page);
+  await page.evaluate(() => scrollTo(0, 1500));
+  await page.waitForTimeout(200);
+  const b = await layerTransforms(page);
+  const dy = (t) => (t === 'none' ? 0 : Number(t.match(/matrix\(([^)]+)\)/)[1].split(',')[5]));
+  const far = Math.abs(dy(b.far) - dy(a.far)), mid = Math.abs(dy(b.mid) - dy(a.mid));
+  assert.ok(far > 0 && mid > 0, JSON.stringify({ a, b }));
+  assert.ok(mid > far * 1.5, `middle moves faster than far (${mid} vs ${far})`);
+  await page.done();
+});
+
+test('reduced motion: layers and the drum column hold still', async () => {
+  const page = await open('/', { reduced: true });
+  const a = await layerTransforms(page);
+  await page.evaluate(() => scrollTo(0, 1500));
+  await page.waitForTimeout(200);
+  assert.deepEqual(await layerTransforms(page), a);
+  await page.evaluate(() => scrollTo(0, 0));
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.hero-aside')).transform), 'none');
+  await page.done();
+});
+
+test('the drum column tilts back and straightens on focus', async () => {
+  const page = await open('/');
+  await page.waitForTimeout(1600);
+  const t = () => page.evaluate(() => getComputedStyle(document.querySelector('.hero-aside')).transform);
+  assert.match(await t(), /^matrix3d\(/, 'tilted back in 3D');
+  await page.focus('#drumStrike');
+  await page.waitForTimeout(700);
+  assert.match(await t(), /^(none|matrix\(1, 0, 0, 1, 0, 0\)|matrix3d\(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1\))$/);
+  await page.done();
+});
+
+test('no tilt on phones', async () => {
+  const page = await open('/', { width: 390, height: 844 });
+  await page.waitForTimeout(1600);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.hero-aside')).transform), 'none');
+  await page.done();
+});
