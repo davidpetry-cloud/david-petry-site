@@ -27,16 +27,18 @@
   --bg2:        #0d1018;
   --bg3:        #111520;
   --surface:    #141824;
-  --card:       rgba(20, 24, 36, 0.55);
-  --card-2:     rgba(14, 17, 26, 0.75);
-  --card-hover: rgba(26, 31, 46, 0.72);
+  /* Blacker, more solid panels so text reads clear of the textures behind
+     (David, 2026-12-13: "blacker may work"); grey text reaches 7:1 */
+  --card:       rgba(10, 12, 18, 0.80);
+  --card-2:     rgba(8, 10, 15, 0.85);
+  --card-hover: rgba(16, 19, 28, 0.84);
   --nav-bg:     rgba(12, 15, 22, 0.66);
 
   /* Colour: text, strongest first */
   --white:  #f0f2f8;
   --text:   #d8dce8;
-  --muted2: #9ea8c2;
-  --muted:  #8f99b8;
+  --muted2: #b8c0d6;
+  --muted:  #aab3cc;
 
   /* Colour: accents */
   --amber:         #e8a030;
@@ -55,7 +57,7 @@
 
   /* Colour: light effects */
   --hi:        rgba(255, 255, 255, 0.05);
-  --glow-a:    rgba(232, 160, 48, 0.14);
+  --glow-a:    rgba(232, 160, 48, 0.09);
   --spot:      rgba(232, 160, 48, 0.06);
   --sheen:     rgba(255, 255, 255, 0.38);
   --btn-inset: rgba(255, 255, 255, 0.25);
@@ -68,7 +70,7 @@
   --panel-hi:   rgba(255, 255, 255, 0.07);
   --panel-lo:   rgba(0, 0, 0, 0.55);
   --screw:      #3a4150;
-  --lamp:       rgba(232, 160, 48, 0.10);
+  --lamp:       rgba(232, 160, 48, 0.06);
   --led-on:     #2dd4bf;
   --led-off:    #26303a;
   --meter-g:    #3fcf6a;
@@ -156,8 +158,8 @@
   /* Colour: text, strongest first */
   --white:  #121826;
   --text:   #1e2433;
-  --muted2: #454b5c;
-  --muted:  #4f5566;
+  --muted2: #2f3442;  /* near-black greys: 7:1 or more (David, 2026-12-13) */
+  --muted:  #3a3f4d;
 
   /* Colour: accents. --amber is the main accent (rust here), --teal is
      status and signal (navy here). */
