@@ -440,3 +440,15 @@ test('the Spec switch is at least 44 px tall on every page', async () => {
     await page.done();
   }
 });
+
+test('the console stays light: new CSS and JS under 15 KB gzip', async () => {
+  const { gzipSync } = await import('node:zlib');
+  const { execSync } = await import('node:child_process');
+  const g = async (rel) => gzipSync(await readFile(new URL('../' + rel, import.meta.url))).length;
+  let base;
+  try { base = gzipSync(execSync('git show origin/main:public/site.css', { stdio: ['ignore', 'pipe', 'ignore'] })).length; }
+  catch { base = 21455; } // site.css on main before the redesign, gzip bytes
+  const js = (await g('public/js/console.js')) + (await g('public/js/spec-mode.js')) + (await g('public/js/spec-measure.js'));
+  const total = js + (await g('public/site.css')) - base;
+  assert.ok(total <= 15 * 1024, `${total} bytes`);
+});
