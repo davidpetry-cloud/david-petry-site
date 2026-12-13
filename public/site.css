@@ -35,8 +35,8 @@
   /* Colour: text, strongest first */
   --white:  #f0f2f8;
   --text:   #d8dce8;
-  --muted2: #8a94b0;
-  --muted:  #7c86a8;
+  --muted2: #9ea8c2;
+  --muted:  #8f99b8;
 
   /* Colour: accents */
   --amber:         #e8a030;
@@ -61,6 +61,28 @@
   --btn-inset: rgba(255, 255, 255, 0.25);
   --shadow:    inset 0 1px 0 var(--hi), 0 24px 48px -32px rgba(0, 0, 0, 0.8);
   --grain-op:  0.06;
+  --amber-glow: rgba(232, 160, 48, 0.40);
+
+  /* Console materials (gunmetal in a dark studio) */
+  --panel:      #151924;
+  --panel-hi:   rgba(255, 255, 255, 0.07);
+  --panel-lo:   rgba(0, 0, 0, 0.55);
+  --screw:      #3a4150;
+  --lamp:       rgba(232, 160, 48, 0.10);
+  --led-on:     #2dd4bf;
+  --led-off:    #26303a;
+  --meter-g:    #3fcf6a;
+  --meter-a:    #e8a030;
+  --meter-r:    #ff5a4f;
+  --spec-line:  rgba(255, 90, 79, 0.16);
+  --spec-ink:   #ff8a80;
+  --brush:      rgba(255, 255, 255, 0.022);
+  --screw-img:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.2' fill='%232c3340' stroke='%23454e5f' stroke-width='.8'/%3E%3Cpath d='M2.6 5h4.8' stroke='%2312161e' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --knob-img:      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='%23232938' stroke='%233c4556'/%3E%3Ccircle cx='10' cy='10' r='6.2' fill='%232b3242'/%3E%3Cg transform='rotate(0 10 10)'%3E%3Cpath d='M10 3.4v4.2' stroke='%23e8a030' stroke-width='1.7' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  --knob-img-turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='%23232938' stroke='%233c4556'/%3E%3Ccircle cx='10' cy='10' r='6.2' fill='%232b3242'/%3E%3Cg transform='rotate(30 10 10)'%3E%3Cpath d='M10 3.4v4.2' stroke='%23e8a030' stroke-width='1.7' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  --tape:          #1c2130;
+  --tape-edge:     #2a3142;
+  --diffuser-img:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='0' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.012'/%3E%3Crect x='10' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.024'/%3E%3Crect x='20' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.060'/%3E%3Crect x='30' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.036'/%3E%3Crect x='40' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.036'/%3E%3Crect x='50' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.060'/%3E%3Crect x='60' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.024'/%3E%3Crect x='70' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.012'/%3E%3Crect x='80' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.048'/%3E%3Crect x='90' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.024'/%3E%3Crect x='100' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.024'/%3E%3Crect x='110' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.048'/%3E%3C/svg%3E");
 
   /* Type: families */
   --sans:    'Outfit', sans-serif;
@@ -118,45 +140,71 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
+  /* Linen & Navy (David, 2026-12-11): a console in a daylight studio.
+     Every text pairing is at least 5:1 (tests/console.test.mjs). */
+
   /* Colour: page and surfaces */
-  --bg:         oklch(0.91 0.025 80);  /* #eae0cf page */
-  --bg2:        oklch(0.89 0.027 79);  /* #e5d9c7 alternate band */
-  --bg3:        oklch(0.865 0.03 78);  /* #ded1bd wells, timeline rail */
-  --surface:    oklch(0.937 0.022 81);  /* #f2e9da one step lighter */
-  --card:       oklch(0.94 0.021 81 / 0.92);  /* renders about #f2e9da */
-  --card-2:     oklch(0.945 0.02 82 / 0.95);  /* #f4ecde */
-  --card-hover: oklch(0.952 0.019 82 / 0.96);  /* #f6eee1 */
-  --nav-bg:     oklch(0.91 0.025 80 / 0.8);
+  --bg:         #eeebe5;  /* linen page */
+  --bg2:        #e6e2da;  /* alternate band */
+  --bg3:        #ddd8ce;  /* wells, timeline rail */
+  --surface:    #f6f4ef;  /* panels */
+  --card:       rgba(246, 244, 239, 0.94);
+  --card-2:     rgba(248, 246, 242, 0.96);
+  --card-hover: rgba(250, 249, 246, 0.97);
+  --nav-bg:     rgba(238, 235, 229, 0.82);
 
   /* Colour: text, strongest first */
-  --white:  #14110e;
-  --text:   #2b2824;
-  --muted2: oklch(0.41 0.017 78);  /* #504940, was #554f46 */
-  --muted:  oklch(0.445 0.019 79);  /* #5a5348, was #665f54 */
+  --white:  #121826;
+  --text:   #1e2433;
+  --muted2: #454b5c;
+  --muted:  #4f5566;
 
-  /* Colour: accents */
-  --amber:         oklch(0.453 0.094 76);  /* #744e03, was #77510a */
-  --amber-dim:     oklch(0.453 0.094 76 / 0.08);
-  --teal:          oklch(0.432 0.093 171);  /* #006049, was #0d7159 */
-  --teal-dim:      oklch(0.432 0.093 171 / 0.10);
-  --on-accent:     oklch(0.955 0.02 85);  /* #f6efe1 cream on the amber */
-  --on-amber-soft: oklch(0.95 0.022 84 / 0.95);
+  /* Colour: accents. --amber is the main accent (rust here), --teal is
+     status and signal (navy here). */
+  --amber:         #7d4010;
+  --amber-dim:     rgba(125, 64, 16, 0.08);
+  --teal:          #1f3f73;
+  --teal-dim:      rgba(31, 63, 115, 0.10);
+  --on-accent:     #f6f4ef;
+  --on-amber-soft: rgba(246, 244, 239, 0.95);
   --accent-top:    color-mix(in oklab, var(--amber) 92%, var(--on-accent));
 
-  /* Colour: lines. --line/--line-2 are the current pair; --border/--border2 are the older, slightly fainter pair a few components still use */
-  --line:    rgba(20, 17, 14, 0.10);
-  --line-2:  rgba(20, 17, 14, 0.20);
-  --border:  rgba(0,0,0,0.10);
-  --border2: rgba(0,0,0,0.18);
+  /* Colour: lines */
+  --line:    rgba(18, 24, 38, 0.10);
+  --line-2:  rgba(18, 24, 38, 0.20);
+  --border:  rgba(18, 24, 38, 0.10);
+  --border2: rgba(18, 24, 38, 0.18);
 
   /* Colour: light effects */
-  --hi:        oklch(0.955 0.018 84 / 0.7);  /* warm cream tint, not white */
-  --glow-a:    rgba(232, 160, 48, 0.20);
-  --spot:      rgba(119, 81, 10, 0.05);
-  --sheen:     rgba(0, 0, 0, 0.22);
-  --btn-inset: oklch(0.96 0.03 85 / 0.3);
-  --shadow:    0 1px 2px rgba(20, 17, 14, 0.05), 0 24px 48px -32px rgba(20, 17, 14, 0.30);
-  --grain-op:  0.035;
+  --hi:         rgba(255, 255, 255, 0.7);
+  --glow-a:     rgba(31, 63, 115, 0.12);
+  --spot:       rgba(125, 64, 16, 0.05);
+  --amber-glow: rgba(125, 64, 16, 0.30);
+  --sheen:      rgba(0, 0, 0, 0.22);
+  --btn-inset:  rgba(255, 255, 255, 0.3);
+  --shadow:     0 1px 2px rgba(18, 24, 38, 0.06), 0 24px 48px -32px rgba(18, 24, 38, 0.32);
+  --grain-op:   0.035;
+
+  /* Console materials (brushed aluminium on linen) */
+  --panel:      #f6f4ef;
+  --panel-hi:   rgba(255, 255, 255, 0.9);
+  --panel-lo:   rgba(18, 24, 38, 0.16);
+  --screw:      #b9b4aa;
+  --lamp:       rgba(125, 64, 16, 0.07);
+  --led-on:     #1f3f73;
+  --led-off:    #c9c5bc;
+  --meter-g:    #2e7d4a;
+  --meter-a:    #9a5a12;
+  --meter-r:    #b3261e;
+  --spec-line:  rgba(179, 38, 30, 0.14);
+  --spec-ink:   #a3261c;
+  --brush:      rgba(255, 255, 255, 0.5);
+  --screw-img:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.2' fill='%23d3cec4' stroke='%239d978b' stroke-width='.8'/%3E%3Cpath d='M2.6 5h4.8' stroke='%237e786d' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --knob-img:      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='%23e3dfd6' stroke='%23a7a195'/%3E%3Ccircle cx='10' cy='10' r='6.2' fill='%23efebe3'/%3E%3Cg transform='rotate(0 10 10)'%3E%3Cpath d='M10 3.4v4.2' stroke='%237d4010' stroke-width='1.7' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  --knob-img-turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='%23e3dfd6' stroke='%23a7a195'/%3E%3Ccircle cx='10' cy='10' r='6.2' fill='%23efebe3'/%3E%3Cg transform='rotate(30 10 10)'%3E%3Cpath d='M10 3.4v4.2' stroke='%237d4010' stroke-width='1.7' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  --tape:          #fbf9f4;
+  --tape-edge:     #d9d4c9;
+  --diffuser-img:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='0' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.012'/%3E%3Crect x='10' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.024'/%3E%3Crect x='20' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.060'/%3E%3Crect x='30' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.036'/%3E%3Crect x='40' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.036'/%3E%3Crect x='50' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.060'/%3E%3Crect x='60' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.024'/%3E%3Crect x='70' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.012'/%3E%3Crect x='80' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.048'/%3E%3Crect x='90' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.024'/%3E%3Crect x='100' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.024'/%3E%3Crect x='110' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.048'/%3E%3C/svg%3E");
 
   /* Exercise categories: one gradient per style (see "Drum exercises") */
   --cat-rock-1:   oklch(0.455 0.094 76);
@@ -576,7 +624,7 @@ html:has(nav.open) { overflow: hidden; }
   .book-cta:hover::after { transform: translateX(110%); transition: transform .7s var(--ease); }
 }
 .nav-cta:hover {
-  box-shadow: 0 4px 24px rgba(232,160,48,0.4);
+  box-shadow: 0 4px 24px var(--amber-glow);
   transform: translateY(-1px);
 }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 var(--btn-inset), 0 14px 36px -10px var(--amber); }
@@ -650,7 +698,7 @@ html:has(nav.open) { overflow: hidden; }
   letter-spacing: -0.055em;
   line-height: 0.88;
   margin-bottom: 20px;
-  background: linear-gradient(180deg, var(--white) 30%, color-mix(in oklab, var(--white) 55%, var(--bg)));
+  background: linear-gradient(180deg, var(--white) 30%, color-mix(in oklab, var(--white) 75%, var(--bg)));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1553,6 +1601,7 @@ body::after {
   display: block;
   z-index: 0;
   opacity: var(--grain-op);
+  --texture-max: .5;  /* grain specks are half-transparent noise; scaled by its opacity */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 200px;
 }
@@ -1978,7 +2027,7 @@ footer::before {
   box-shadow: inset 0 1px 0 var(--btn-inset), 0 6px 20px -8px var(--amber);
 }
 .mini-links a.mini-cta:hover {
-  box-shadow: 0 4px 24px rgba(232,160,48,0.4);
+  box-shadow: 0 4px 24px var(--amber-glow);
   transform: translateY(-1px);
   color: var(--on-accent);
   background: linear-gradient(180deg, var(--accent-top), var(--amber));
@@ -2113,7 +2162,7 @@ h1:not(.hero-name) em {
   background: linear-gradient(180deg,
     var(--teal) 0%,
     rgba(62,201,167,0.5) 45%,
-    rgba(232,160,48,0.35) 75%,
+    color-mix(in oklab, var(--amber) 35%, transparent) 75%,
     transparent 100%);
 }
 .timeline-item { padding: 13px 0 20px; position: relative; }
@@ -2239,7 +2288,7 @@ h1:not(.hero-name) em {
   font-size: var(--fs-xs);
   font-family: var(--mono);
   padding: 5px 12px;
-  border: 1px solid rgba(232,160,48,0.25);
+  border: 1px solid color-mix(in oklab, var(--amber) 25%, transparent);
   color: var(--amber);
   border-radius: var(--pill);
   border-color: color-mix(in oklab, var(--amber) 35%, transparent);
@@ -2358,8 +2407,8 @@ h1:not(.hero-name) em {
       -45deg,
       transparent,
       transparent 20px,
-      rgba(232,160,48,0.03) 20px,
-      rgba(232,160,48,0.03) 21px
+      color-mix(in oklab, var(--amber) 3%, transparent) 20px,
+      color-mix(in oklab, var(--amber) 3%, transparent) 21px
     );
   opacity: 0.35;
 }
@@ -2377,7 +2426,7 @@ h1:not(.hero-name) em {
 .book-cover-sub {
   font-size: var(--fs-xs);
   font-family: var(--mono);
-  color: var(--amber);
+  color: var(--text);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   position: relative;
@@ -2890,10 +2939,341 @@ h1:not(.hero-name) em {
 .edu-card.is-summary:hover { border-color: var(--border2); }
 /* The teaching card that sums up the others: amber wash, amber heading */
 .ed-card.is-key,
-.ed-card.is-key:hover { border-color: rgba(232,160,48,0.2); background: var(--amber-dim); }
+.ed-card.is-key:hover { border-color: color-mix(in oklab, var(--amber) 20%, transparent); background: var(--amber-dim); }
 .ed-card.is-key h3 { color: var(--amber); }
 /* A call-to-action band that sits right under its heading */
 .cta-band.is-tight { margin-top: 8px; }
 /* Closing section of the music page: centred, quieter text */
 .closing { text-align: center; }
 .closing p { margin: 0 auto 24px; color: var(--muted2); }
+/* The 404 page's link row: main text colour, well clear of 5:1 over the
+   glows and textures behind it */
+.closing .closing-links { color: var(--text); }
+
+
+/* ============================================================
+   CONSOLE (David, 2026-12-13): every section is a panel screwed onto a
+   mixing console. Design: docs/superpowers/specs/2026-12-13-console-
+   redesign-design.md. Screws and knobs are small SVG images held in
+   tokens (one set per theme), placed in corners, away from text.
+   ============================================================ */
+.service-card, .project-card, .cred-card, .edu-card, .lesson-card,
+.ed-card, .eng-card, .hero-drum.is-ready {
+  --knob-cur: var(--knob-img);
+  --deco:
+    var(--knob-cur) right 12px top 12px / 18px no-repeat,
+    var(--screw-img) left 10px top 10px / 8px no-repeat,
+    var(--screw-img) left 10px bottom 10px / 8px no-repeat,
+    var(--screw-img) right 10px bottom 10px / 8px no-repeat;
+}
+.proof-stat, .pillar, .principle, .contact-link, .cta-band, .projects-note, .metro {
+  --deco:
+    var(--screw-img) left 10px top 10px / 8px no-repeat,
+    var(--screw-img) right 10px top 10px / 8px no-repeat,
+    var(--screw-img) left 10px bottom 10px / 8px no-repeat,
+    var(--screw-img) right 10px bottom 10px / 8px no-repeat;
+}
+.proof-stat, .service-card, .project-card, .cred-card, .edu-card, .lesson-card,
+.pillar, .principle, .contact-link, .cta-band, .projects-note, .hero-drum.is-ready,
+.ed-card, .eng-card, .metro {
+  border-radius: var(--r-sm);
+  background:
+    var(--deco),
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, -400px), var(--spot), transparent 60%),
+    repeating-linear-gradient(90deg, var(--brush) 0 1px, transparent 1px 4px),
+    var(--card);
+  background-blend-mode: normal;
+  box-shadow:
+    inset 0 1px 0 var(--panel-hi),
+    inset 0 -1px 0 var(--panel-lo),
+    0 1px 0 var(--panel-lo),
+    var(--shadow);
+}
+.proof-stat:hover, .service-card:hover, .project-card:hover, .cred-card:hover,
+.edu-card:hover, .lesson-card:hover, .pillar:hover, .principle:hover, .contact-link:hover,
+.ed-card:hover, .eng-card:hover {
+  background:
+    var(--deco),
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, -400px), var(--spot), transparent 60%),
+    repeating-linear-gradient(90deg, var(--brush) 0 1px, transparent 1px 4px),
+    var(--card-hover);
+}
+.hero-drum.is-ready { padding: 18px 18px 14px; border: 1px solid var(--line); }
+/* The metronome is a console module: its inner amber frame follows the
+   squarer panel corner */
+.metro::before { border-radius: 2px; }
+/* Panels are rectangular hardware: one corner radius for all of them */
+.project-card:nth-child(n), .hero-aside { border-radius: var(--r-sm); }
+@media (min-width: 1024px) {
+  .hero-aside {
+    border-radius: var(--r-sm);
+    box-shadow: inset 0 1px 0 var(--panel-hi), inset 0 -1px 0 var(--panel-lo), 0 1px 0 var(--panel-lo), var(--shadow);
+  }
+}
+
+/* Section labels: a strip of console tape with a status LED */
+.section-label {
+  border-radius: 2px;
+  border-color: var(--tape-edge);
+  background: var(--tape);
+  backdrop-filter: none;
+  box-shadow: 0 1px 2px var(--panel-lo);
+}
+.section-label::before {
+  background: var(--led-on);
+  box-shadow: 0 0 8px var(--led-on);
+}
+
+/* Buttons: raised caps (primary) and flat caps (ghost) */
+.btn-primary, .nav-cta, .btn-ghost, .project-links a { border-radius: var(--radius); }
+.nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
+.btn-primary, .nav-cta {
+  box-shadow:
+    inset 0 1px 0 var(--btn-inset),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 2px 0 var(--panel-lo),
+    0 10px 24px -12px var(--amber-glow);
+}
+.btn-ghost {
+  background:
+    repeating-linear-gradient(90deg, var(--brush) 0 1px, transparent 1px 4px),
+    var(--card);
+  box-shadow: inset 0 1px 0 var(--panel-hi), inset 0 -1px 0 var(--panel-lo), 0 1px 0 var(--panel-lo);
+}
+.btn-primary:active, .nav-cta:active, .btn-ghost:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 3px var(--panel-lo);
+}
+
+/* Tags: small rubber caps */
+.tag {
+  border-radius: 4px;
+  background: var(--bg3);
+  box-shadow: inset 0 1px 0 var(--panel-hi), 0 1px 0 var(--panel-lo);
+}
+
+/* Stat boxes: an LED meter along the bottom, each at its own level */
+.proof-stat { padding-bottom: 30px; }
+.proof-stat::before {
+  content: '';
+  position: absolute;
+  left: 22px; right: 22px; bottom: 12px;
+  height: 4px;
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, var(--panel) 7px 9px),
+    linear-gradient(90deg, var(--meter-g) 0 58%, var(--meter-a) 58% 80%, var(--meter-r) 80% var(--level, 70%), var(--led-off) var(--level, 70%));
+}
+.proof-stat:nth-child(1) { --level: 72%; }
+.proof-stat:nth-child(2) { --level: 84%; }
+.proof-stat:nth-child(3) { --level: 64%; }
+.proof-stat:nth-child(4) { --level: 88%; }
+.proof-stat:nth-child(5) { --level: 76%; }
+
+/* Contact links in the hero sit in recessed wells */
+.hero-contact a {
+  border-radius: var(--radius);
+  background: var(--bg3);
+  box-shadow: inset 0 2px 4px var(--panel-lo), inset 0 -1px 0 var(--panel-hi);
+}
+
+/* "Accepting new projects": a green LED */
+.hero-status-dot { background: var(--meter-g); box-shadow: 0 0 8px var(--meter-g); }
+
+/* The nav is the console's top rail */
+#nav, .mini-nav {
+  box-shadow: inset 0 1px 0 var(--panel-hi), inset 0 -1px 0 var(--panel-lo), 0 6px 20px -14px var(--panel-lo);
+}
+
+/* Depth: three layers that move at different speeds as the page scrolls.
+   Far (body::before): a studio wall of acoustic diffusers and the warm top
+   glow. Middle (main::before): two pools of lamp light on the chassis. Near:
+   the panels themselves. js/console.js sets --scroll (0 to 1). */
+body::before {
+  --texture-max: .06;  /* the diffuser's strongest stripe, for Spec mode */
+  inset: -12vh 0;
+  background:
+    radial-gradient(60vw 50vh at 85% 8%, var(--glow-a), transparent 70%),
+    var(--diffuser-img) 0 0 / 120px 120px;
+  transform: translate3d(0, calc(var(--scroll, 0) * -8vh), 0);
+}
+main::before {
+  content: '';
+  position: fixed;
+  inset: -30vh 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vw 34vh at 18% 38%, var(--lamp), transparent 70%),
+    radial-gradient(34vw 30vh at 82% 72%, var(--lamp), transparent 70%);
+  transform: translate3d(0, calc(var(--scroll, 0) * -24vh), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, main::before { transform: none; }
+}
+
+/* Perspective: on wide screens the drum column leans back like a meter
+   bridge and straightens when pointed at or focused. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hero-inner { perspective: 1400px; }
+  .hero-aside {
+    animation-fill-mode: backwards;
+    transform: rotateX(6deg);
+    transform-origin: 50% 100%;
+    transition: transform .5s var(--ease);
+  }
+  .hero-aside:hover, .hero-aside:focus-within { transform: none; }
+}
+
+/* LEDs: dark until their section arrives, then they light with one fade */
+html.console-js .section-label:not(.is-lit)::before { background: var(--led-off); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .section-label::before { transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
+}
+
+/* Knobs turn a notch when their card is pointed at or focused */
+@media (prefers-reduced-motion: no-preference) {
+  .service-card:is(:hover, :focus-within), .project-card:is(:hover, :focus-within),
+  .cred-card:is(:hover, :focus-within), .edu-card:is(:hover, :focus-within),
+  .lesson-card:is(:hover, :focus-within), .ed-card:is(:hover, :focus-within),
+  .eng-card:is(:hover, :focus-within) { --knob-cur: var(--knob-img-turn); }
+}
+
+/* VU meter in the hero: the needle swings with scroll speed (--speed, set by
+   js/console.js) and falls back when scrolling stops. Decorative. */
+.vu {
+  position: relative;
+  height: 64px;
+  margin: 0 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120px 90px at 50% 112%, transparent 58%, var(--meter-r) 58.5% 61%, transparent 61.5%) 0 0 / 100% 100% no-repeat,
+    radial-gradient(120px 90px at 50% 112%, transparent 58%, var(--meter-g) 58.5% 61%, transparent 61.5%) 0 0 / 68% 100% no-repeat,
+    var(--tape);
+  box-shadow: inset 0 2px 4px var(--panel-lo);
+}
+.vu-needle {
+  position: absolute;
+  left: 50%; bottom: -6px;
+  width: 2px; height: 60px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--amber);
+  transform-origin: 50% 100%;
+  transform: rotate(calc(-40deg + var(--speed, 0) * 80deg));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vu-needle { transition: transform .6s var(--ease); }
+}
+.vu-label {
+  position: absolute; left: 10px; top: 6px;
+  font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.16em;
+  color: var(--muted2);
+}
+
+/* Fader: the scroll indicator is a fader cap in a slot (right edge on wide
+   screens, along the top on phones). Decorative; the page scroll bar and
+   back-to-top stay the real controls. */
+.scroll-progress { display: none; }
+.fader {
+  position: fixed;
+  z-index: 1002;
+  pointer-events: none;
+  right: 10px; top: calc(var(--nav-h) + 40px); bottom: 40px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--bg3);
+  box-shadow: inset 0 1px 2px var(--panel-lo);
+}
+.fader-cap {
+  position: absolute;
+  left: -5px; width: 16px; height: 24px;
+  top: calc(var(--scroll, 0) * (100% - 24px));
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--amber) 0 0) 50% 50% / 100% 2px no-repeat,
+    linear-gradient(180deg, var(--panel-hi), transparent 60%),
+    var(--panel);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 2px 4px var(--panel-lo);
+}
+@media (max-width: 700px) {
+  .fader { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 4px; border-radius: 0; }
+  .fader-cap { top: -4px; left: calc(var(--scroll, 0) * (100% - 24px)); width: 24px; height: 12px; }
+}
+
+/* ============================================================
+   SPEC MODE (David, 2026-12-13): a "solo" switch in the nav lays a
+   designer's blueprint over the page. Marks are drawn by js/spec-mode.js
+   and positioned with CSS custom properties; nothing here takes focus.
+   ============================================================ */
+.spec-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex-shrink: 0; min-width: 44px; min-height: 44px; padding: 0 10px; margin-left: 8px;
+  border: 1px solid var(--line-2); border-radius: var(--radius);
+  background: transparent; color: var(--text);
+  font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  cursor: pointer;
+}
+.spec-toggle::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--led-off);
+}
+.spec-toggle[aria-pressed="true"] { border-color: var(--spec-ink); color: var(--spec-ink); }
+.spec-toggle[aria-pressed="true"]::before { background: var(--spec-ink); box-shadow: 0 0 6px var(--spec-ink); }
+.spec-toggle:hover { border-color: var(--amber); }
+.spec-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.mini-links .spec-toggle { margin-left: 4px; }
+/* Phones: the sub-page nav must fit (WCAG 1.4.10). "Book a Session" reads
+   "Book" (its accessible name stays whole), the Spec switch slims down, and
+   the 404 page drops links its own body already offers. */
+@media (max-width: 420px) {
+  .mini-links .cta-more, .mini-links .nav-optional { display: none; }
+  .mini-links a.mini-cta { margin-left: 4px; }
+  .spec-toggle { padding: 0 8px; gap: 4px; }
+  .spec-toggle::before { width: 5px; height: 5px; }
+  .mini-links { gap: 2px; }
+}
+/* While Spec mode measures, sections that slide in are held at rest */
+.spec-measuring .reveal { animation: none !important; transition: none !important; transform: none !important; }
+.spec-layer {
+  position: absolute; top: 0; left: 0; z-index: 900;
+  width: 100%; height: var(--doc-h, 100%);
+  overflow: hidden; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, var(--spec-line) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(90deg, var(--spec-line) 0 1px, transparent 1px 8px);
+}
+.spec-layer-fixed { position: fixed; height: 100%; z-index: 1001; background: none; }
+.spec-mark, .spec-box { position: absolute; top: 0; left: 0; translate: var(--x) var(--y); }
+.spec-mark {
+  padding: 2px 5px; border: 1px solid var(--spec-ink); border-radius: 2px;
+  background: var(--surface); color: var(--spec-ink);
+  font: 600 11px/1.3 var(--mono); white-space: nowrap;
+}
+.spec-mark[data-kind="name"] { border-style: dashed; }
+.spec-box { width: var(--w); height: var(--h); outline: 1px dashed var(--spec-ink); }
+.spec-legend {
+  position: fixed; left: 16px; bottom: 16px; z-index: 950;
+  max-width: min(340px, calc(100vw - 32px)); padding: 14px 16px;
+  border: 1px solid var(--spec-ink); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+  font-size: var(--fs-sm);
+}
+.spec-legend-title { margin: 0 0 6px; color: var(--spec-ink); font: 600 12px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.spec-legend ul { margin: 0 0 10px; padding-left: 18px; }
+.spec-legend li { margin: 2px 0; }
+.spec-off {
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--radius);
+  background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.spec-off:hover { border-color: var(--spec-ink); }
+.spec-off:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+/* On phones the legend is a compact bar, so it covers little of the page */
+@media (max-width: 600px) {
+  .spec-legend { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; }
+  .spec-legend ul { display: none; }
+  .spec-legend-title { margin: 0; flex: 1; }
+}

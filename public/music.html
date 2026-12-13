@@ -21,12 +21,14 @@
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="fader" aria-hidden="true"><span class="fader-cap"></span></div>
 <nav class="mini-nav" aria-label="Site">
   <a href="index.html" class="mini-logo" aria-label="DP, David Petry home">DP</a>
   <ul class="mini-links">
     <li><a href="music.html" class="current" aria-current="page">Music</a></li>
     <li><a href="drum-exercises.html">Exercises</a></li>
-    <li><a href="index.html#lessons" class="mini-cta">Book a Session</a></li>
+    <li><a href="index.html#lessons" class="mini-cta" aria-label="Book a Session">Book<span class="cta-more"> a Session</span></a></li>
+    <li><button type="button" class="spec-toggle" id="specToggle" aria-pressed="false" aria-label="Spec mode: show design annotations">Spec</button></li>
     <li><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button></li>
   </ul>
 </nav>
@@ -309,6 +311,9 @@
 <script src="js/music-reveal.js"></script>
 <script src="js/back-to-top.js"></script>
 <script src="js/theme-toggle.js"></script>
+<script src="js/console.js" defer></script>
+<script src="js/spec-measure.js" defer></script>
+<script src="js/spec-mode.js" defer></script>
 <script src="site.js" defer></script>
 </body>
 </html>

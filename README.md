@@ -21,6 +21,9 @@ folder only, so notes, docs and build scripts are never online.
 | `site.css` | The one stylesheet for the three pages above the toolkit: design tokens, shared components, then each page's sections |
 | `site.js` | Small enhancements: card spotlight, smooth theme switch |
 | `js/` | Each page's small scripts: theme, nav and reveal effects, exercise tabs |
+| `js/console.js` | The mixing-console touches on every page: depth layers, section LEDs, the VU needle and the fader |
+| `js/spec-mode.js` | **Spec mode**: the "Spec" switch in the nav lays a designer's blueprint over the page (grid, touch-target sizes, text contrast, component names), measured live |
+| `js/spec-measure.js` | The measuring maths behind Spec mode (WCAG contrast over layered backgrounds); the tests use it too |
 | `_headers` | The security headers Cloudflare sends with every page |
 | `404.html` | The friendly "page not found" page |
 | `.well-known/security.txt` | Where to report a security problem |
