@@ -1,0 +1,94 @@
+// The console redesign: palette, materials, depth, the playful parts and
+// Spec mode, checked in a real browser under the site's real headers.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import { startServer } from './serve.mjs';
+
+let server, browser;
+before(async () => { server = await startServer(); browser = await chromium.launch(); });
+after(async () => { await browser?.close(); await server?.close(); });
+
+const PAGES = ['/', '/music', '/drum-exercises', '/no-such-page'];
+
+// Open a page in a theme; reduced: true asks for reduced motion.
+async function open(path, { theme = 'dark', width = 1280, height = 800, reduced = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+  await ctx.addInitScript((t) => { try { localStorage.setItem('dp-theme', t); } catch {} }, theme);
+  const page = await ctx.newPage();
+  page.errors = [];
+  page.on('pageerror', (e) => page.errors.push(String(e)));
+  await page.goto(server.url + path, { waitUntil: 'networkidle' });
+  page.done = () => ctx.close();
+  return page;
+}
+
+// Make sure the measuring script is on the page (pages load it from Task 6).
+async function withMeasure(page) {
+  if (!(await page.evaluate(() => !!window.SpecMeasure))) await page.addScriptTag({ url: '/js/spec-measure.js' });
+}
+
+test('light mode uses the Linen & Navy tokens', async () => {
+  const page = await open('/', { theme: 'light' });
+  const want = { '--bg': '#eeebe5', '--bg2': '#e6e2da', '--bg3': '#ddd8ce', '--surface': '#f6f4ef', '--text': '#1e2433',
+    '--white': '#121826', '--muted': '#4f5566', '--muted2': '#454b5c', '--amber': '#7d4010', '--teal': '#1f3f73' };
+  const got = await page.evaluate((names) => Object.fromEntries(names.map((n) =>
+    [n, getComputedStyle(document.documentElement).getPropertyValue(n).trim()])), Object.keys(want));
+  assert.deepEqual(got, want);
+  await page.done();
+});
+
+test('no hard-coded gold remains outside the dark token block', async () => {
+  const css = await readFile(new URL('../public/site.css', import.meta.url), 'utf8');
+  const lightStart = css.indexOf(':root[data-theme="light"]');
+  const outside = css.slice(lightStart);
+  assert.doesNotMatch(outside, /rgba\(232,\s*160,\s*48/);
+});
+
+test('spec-measure maths', async () => {
+  const page = await open('/');
+  await withMeasure(page);
+  const r = await page.evaluate(() => ({
+    bw: SpecMeasure.contrastRatio('#000', '#fff'),
+    grey: SpecMeasure.contrastRatio('#777', '#fff'),
+    mix: SpecMeasure.composite({ r: 0, g: 0, b: 0, a: 0.5 }, { r: 255, g: 255, b: 255, a: 1 }),
+  }));
+  assert.ok(Math.abs(r.bw - 21) < 0.01, String(r.bw));
+  assert.ok(Math.abs(r.grey - 4.48) < 0.01, String(r.grey));
+  for (const k of ['r', 'g', 'b']) assert.ok(Math.abs(r.mix[k] - 128) <= 1, JSON.stringify(r.mix));
+  assert.equal(r.mix.a, 1);
+  await page.done();
+});
+
+// Every visible piece of text, measured against what is really behind it.
+export async function lowContrast(page) {
+  await withMeasure(page);
+  return page.evaluate(() => {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+    const bad = [];
+    for (const el of document.querySelectorAll('body *')) {
+      if (!['A', 'P', 'SPAN', 'H1', 'H2', 'H3', 'H4', 'LI', 'DIV', 'BUTTON', 'EM', 'STRONG', 'SMALL', 'LABEL', 'DT', 'DD', 'TD', 'TH', 'FIGCAPTION', 'SUMMARY', 'B', 'I', 'TIME', 'OUTPUT'].includes(el.tagName)) continue;
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+      const cs = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      if (cs.visibility === 'hidden' || cs.display === 'none' || box.width === 0 || box.height === 0 || box.bottom < -50) continue;
+      if (el.closest('[aria-hidden="true"], .skip-link, .spec-layer')) continue;
+      const m = SpecMeasure.textContrast(el);
+      if (m.ratio !== null && m.ratio < 5) bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} "${el.textContent.trim().slice(0, 30)}" ${m.ratio.toFixed(2)}`);
+    }
+    return bad;
+  });
+}
+
+test('every text is 5:1 in both themes', async () => {
+  const bad = [];
+  for (const theme of ['dark', 'light']) {
+    for (const path of PAGES) {
+      const page = await open(path, { theme });
+      for (const line of await lowContrast(page)) bad.push(`${theme} ${path} ${line}`);
+      await page.done();
+    }
+  }
+  assert.deepEqual(bad, []);
+});

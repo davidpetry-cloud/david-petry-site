@@ -35,8 +35,8 @@
   /* Colour: text, strongest first */
   --white:  #f0f2f8;
   --text:   #d8dce8;
-  --muted2: #8a94b0;
-  --muted:  #7c86a8;
+  --muted2: #9ea8c2;
+  --muted:  #8f99b8;
 
   /* Colour: accents */
   --amber:         #e8a030;
@@ -61,6 +61,21 @@
   --btn-inset: rgba(255, 255, 255, 0.25);
   --shadow:    inset 0 1px 0 var(--hi), 0 24px 48px -32px rgba(0, 0, 0, 0.8);
   --grain-op:  0.06;
+  --amber-glow: rgba(232, 160, 48, 0.40);
+
+  /* Console materials (gunmetal in a dark studio) */
+  --panel:      #151924;
+  --panel-hi:   rgba(255, 255, 255, 0.07);
+  --panel-lo:   rgba(0, 0, 0, 0.55);
+  --screw:      #3a4150;
+  --lamp:       rgba(232, 160, 48, 0.10);
+  --led-on:     #2dd4bf;
+  --led-off:    #26303a;
+  --meter-g:    #3fcf6a;
+  --meter-a:    #e8a030;
+  --meter-r:    #ff5a4f;
+  --spec-line:  rgba(255, 90, 79, 0.16);
+  --spec-ink:   #ff8a80;
 
   /* Type: families */
   --sans:    'Outfit', sans-serif;
@@ -118,45 +133,64 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
+  /* Linen & Navy (David, 2026-12-11): a console in a daylight studio.
+     Every text pairing is at least 5:1 (tests/console.test.mjs). */
+
   /* Colour: page and surfaces */
-  --bg:         oklch(0.91 0.025 80);  /* #eae0cf page */
-  --bg2:        oklch(0.89 0.027 79);  /* #e5d9c7 alternate band */
-  --bg3:        oklch(0.865 0.03 78);  /* #ded1bd wells, timeline rail */
-  --surface:    oklch(0.937 0.022 81);  /* #f2e9da one step lighter */
-  --card:       oklch(0.94 0.021 81 / 0.92);  /* renders about #f2e9da */
-  --card-2:     oklch(0.945 0.02 82 / 0.95);  /* #f4ecde */
-  --card-hover: oklch(0.952 0.019 82 / 0.96);  /* #f6eee1 */
-  --nav-bg:     oklch(0.91 0.025 80 / 0.8);
+  --bg:         #eeebe5;  /* linen page */
+  --bg2:        #e6e2da;  /* alternate band */
+  --bg3:        #ddd8ce;  /* wells, timeline rail */
+  --surface:    #f6f4ef;  /* panels */
+  --card:       rgba(246, 244, 239, 0.94);
+  --card-2:     rgba(248, 246, 242, 0.96);
+  --card-hover: rgba(250, 249, 246, 0.97);
+  --nav-bg:     rgba(238, 235, 229, 0.82);
 
   /* Colour: text, strongest first */
-  --white:  #14110e;
-  --text:   #2b2824;
-  --muted2: oklch(0.41 0.017 78);  /* #504940, was #554f46 */
-  --muted:  oklch(0.445 0.019 79);  /* #5a5348, was #665f54 */
+  --white:  #121826;
+  --text:   #1e2433;
+  --muted2: #454b5c;
+  --muted:  #4f5566;
 
-  /* Colour: accents */
-  --amber:         oklch(0.453 0.094 76);  /* #744e03, was #77510a */
-  --amber-dim:     oklch(0.453 0.094 76 / 0.08);
-  --teal:          oklch(0.432 0.093 171);  /* #006049, was #0d7159 */
-  --teal-dim:      oklch(0.432 0.093 171 / 0.10);
-  --on-accent:     oklch(0.955 0.02 85);  /* #f6efe1 cream on the amber */
-  --on-amber-soft: oklch(0.95 0.022 84 / 0.95);
+  /* Colour: accents. --amber is the main accent (rust here), --teal is
+     status and signal (navy here). */
+  --amber:         #7d4010;
+  --amber-dim:     rgba(125, 64, 16, 0.08);
+  --teal:          #1f3f73;
+  --teal-dim:      rgba(31, 63, 115, 0.10);
+  --on-accent:     #f6f4ef;
+  --on-amber-soft: rgba(246, 244, 239, 0.95);
   --accent-top:    color-mix(in oklab, var(--amber) 92%, var(--on-accent));
 
-  /* Colour: lines. --line/--line-2 are the current pair; --border/--border2 are the older, slightly fainter pair a few components still use */
-  --line:    rgba(20, 17, 14, 0.10);
-  --line-2:  rgba(20, 17, 14, 0.20);
-  --border:  rgba(0,0,0,0.10);
-  --border2: rgba(0,0,0,0.18);
+  /* Colour: lines */
+  --line:    rgba(18, 24, 38, 0.10);
+  --line-2:  rgba(18, 24, 38, 0.20);
+  --border:  rgba(18, 24, 38, 0.10);
+  --border2: rgba(18, 24, 38, 0.18);
 
   /* Colour: light effects */
-  --hi:        oklch(0.955 0.018 84 / 0.7);  /* warm cream tint, not white */
-  --glow-a:    rgba(232, 160, 48, 0.20);
-  --spot:      rgba(119, 81, 10, 0.05);
-  --sheen:     rgba(0, 0, 0, 0.22);
-  --btn-inset: oklch(0.96 0.03 85 / 0.3);
-  --shadow:    0 1px 2px rgba(20, 17, 14, 0.05), 0 24px 48px -32px rgba(20, 17, 14, 0.30);
-  --grain-op:  0.035;
+  --hi:         rgba(255, 255, 255, 0.7);
+  --glow-a:     rgba(31, 63, 115, 0.12);
+  --spot:       rgba(125, 64, 16, 0.05);
+  --amber-glow: rgba(125, 64, 16, 0.30);
+  --sheen:      rgba(0, 0, 0, 0.22);
+  --btn-inset:  rgba(255, 255, 255, 0.3);
+  --shadow:     0 1px 2px rgba(18, 24, 38, 0.06), 0 24px 48px -32px rgba(18, 24, 38, 0.32);
+  --grain-op:   0.035;
+
+  /* Console materials (brushed aluminium on linen) */
+  --panel:      #f6f4ef;
+  --panel-hi:   rgba(255, 255, 255, 0.9);
+  --panel-lo:   rgba(18, 24, 38, 0.16);
+  --screw:      #b9b4aa;
+  --lamp:       rgba(125, 64, 16, 0.07);
+  --led-on:     #1f3f73;
+  --led-off:    #c9c5bc;
+  --meter-g:    #2e7d4a;
+  --meter-a:    #9a5a12;
+  --meter-r:    #b3261e;
+  --spec-line:  rgba(179, 38, 30, 0.14);
+  --spec-ink:   #a3261c;
 
   /* Exercise categories: one gradient per style (see "Drum exercises") */
   --cat-rock-1:   oklch(0.455 0.094 76);
@@ -576,7 +610,7 @@ html:has(nav.open) { overflow: hidden; }
   .book-cta:hover::after { transform: translateX(110%); transition: transform .7s var(--ease); }
 }
 .nav-cta:hover {
-  box-shadow: 0 4px 24px rgba(232,160,48,0.4);
+  box-shadow: 0 4px 24px var(--amber-glow);
   transform: translateY(-1px);
 }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 var(--btn-inset), 0 14px 36px -10px var(--amber); }
@@ -650,7 +684,7 @@ html:has(nav.open) { overflow: hidden; }
   letter-spacing: -0.055em;
   line-height: 0.88;
   margin-bottom: 20px;
-  background: linear-gradient(180deg, var(--white) 30%, color-mix(in oklab, var(--white) 55%, var(--bg)));
+  background: linear-gradient(180deg, var(--white) 30%, color-mix(in oklab, var(--white) 75%, var(--bg)));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1978,7 +2012,7 @@ footer::before {
   box-shadow: inset 0 1px 0 var(--btn-inset), 0 6px 20px -8px var(--amber);
 }
 .mini-links a.mini-cta:hover {
-  box-shadow: 0 4px 24px rgba(232,160,48,0.4);
+  box-shadow: 0 4px 24px var(--amber-glow);
   transform: translateY(-1px);
   color: var(--on-accent);
   background: linear-gradient(180deg, var(--accent-top), var(--amber));
@@ -2113,7 +2147,7 @@ h1:not(.hero-name) em {
   background: linear-gradient(180deg,
     var(--teal) 0%,
     rgba(62,201,167,0.5) 45%,
-    rgba(232,160,48,0.35) 75%,
+    color-mix(in oklab, var(--amber) 35%, transparent) 75%,
     transparent 100%);
 }
 .timeline-item { padding: 13px 0 20px; position: relative; }
@@ -2239,7 +2273,7 @@ h1:not(.hero-name) em {
   font-size: var(--fs-xs);
   font-family: var(--mono);
   padding: 5px 12px;
-  border: 1px solid rgba(232,160,48,0.25);
+  border: 1px solid color-mix(in oklab, var(--amber) 25%, transparent);
   color: var(--amber);
   border-radius: var(--pill);
   border-color: color-mix(in oklab, var(--amber) 35%, transparent);
@@ -2358,8 +2392,8 @@ h1:not(.hero-name) em {
       -45deg,
       transparent,
       transparent 20px,
-      rgba(232,160,48,0.03) 20px,
-      rgba(232,160,48,0.03) 21px
+      color-mix(in oklab, var(--amber) 3%, transparent) 20px,
+      color-mix(in oklab, var(--amber) 3%, transparent) 21px
     );
   opacity: 0.35;
 }
@@ -2377,7 +2411,7 @@ h1:not(.hero-name) em {
 .book-cover-sub {
   font-size: var(--fs-xs);
   font-family: var(--mono);
-  color: var(--amber);
+  color: var(--text);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   position: relative;
@@ -2890,7 +2924,7 @@ h1:not(.hero-name) em {
 .edu-card.is-summary:hover { border-color: var(--border2); }
 /* The teaching card that sums up the others: amber wash, amber heading */
 .ed-card.is-key,
-.ed-card.is-key:hover { border-color: rgba(232,160,48,0.2); background: var(--amber-dim); }
+.ed-card.is-key:hover { border-color: color-mix(in oklab, var(--amber) 20%, transparent); background: var(--amber-dim); }
 .ed-card.is-key h3 { color: var(--amber); }
 /* A call-to-action band that sits right under its heading */
 .cta-band.is-tight { margin-top: 8px; }
