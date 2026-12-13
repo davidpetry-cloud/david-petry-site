@@ -32,7 +32,7 @@ async function withMeasure(page) {
 test('light mode uses the Linen & Navy tokens', async () => {
   const page = await open('/', { theme: 'light' });
   const want = { '--bg': '#eeebe5', '--bg2': '#e6e2da', '--bg3': '#ddd8ce', '--surface': '#f6f4ef', '--text': '#1e2433',
-    '--white': '#121826', '--muted': '#4f5566', '--muted2': '#454b5c', '--amber': '#7d4010', '--teal': '#1f3f73' };
+    '--white': '#121826', '--muted': '#3a3f4d', '--muted2': '#2f3442', '--amber': '#7d4010', '--teal': '#1f3f73' };
   const got = await page.evaluate((names) => Object.fromEntries(names.map((n) =>
     [n, getComputedStyle(document.documentElement).getPropertyValue(n).trim()])), Object.keys(want));
   assert.deepEqual(got, want);
@@ -66,6 +66,12 @@ export async function lowContrast(page) {
   await withMeasure(page);
   return page.evaluate(() => {
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+    // Grey supporting text (--muted, --muted2) is held to 7:1 (WCAG AAA,
+    // David 2026-12-13: "the grey barely passes"); everything else to 5:1.
+    const c2d = document.createElement('canvas').getContext('2d');
+    const rgb = (v) => { c2d.fillStyle = '#000'; c2d.fillStyle = v; return c2d.fillStyle; };
+    const root = getComputedStyle(document.documentElement);
+    const greys = new Set(['--muted', '--muted2'].map((t) => rgb(root.getPropertyValue(t).trim())));
     const bad = [];
     for (const el of document.querySelectorAll('body *')) {
       if (!['A', 'P', 'SPAN', 'H1', 'H2', 'H3', 'H4', 'LI', 'DIV', 'BUTTON', 'EM', 'STRONG', 'SMALL', 'LABEL', 'DT', 'DD', 'TD', 'TH', 'FIGCAPTION', 'SUMMARY', 'B', 'I', 'TIME', 'OUTPUT'].includes(el.tagName)) continue;
@@ -76,13 +82,14 @@ export async function lowContrast(page) {
       if (el.closest('[aria-hidden="true"], .skip-link, .spec-layer')) continue;
       const m = SpecMeasure.textContrast(el);
       if (m.ratio === null) { bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} not measured`); continue; }
-      if (m.ratio < 5) bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} "${el.textContent.trim().slice(0, 30)}" ${m.ratio.toFixed(2)}`);
+      const floor = greys.has(rgb(cs.color)) ? 7 : 5;
+      if (m.ratio < floor) bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} "${el.textContent.trim().slice(0, 30)}" ${m.ratio.toFixed(2)} (needs ${floor})`);
     }
     return bad;
   });
 }
 
-test('every text is 5:1 in both themes', async () => {
+test('every text is 5:1, grey text 7:1, in both themes', async () => {
   const bad = [];
   for (const theme of ['dark', 'light']) {
     for (const path of PAGES) {

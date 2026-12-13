@@ -277,3 +277,17 @@ the shared component classes:
 - File split for the new script(s) under `public/js/`.
 - The exact Spec mode annotation positions and which elements get them,
   following the list above.
+
+## Amendment (David, 2026-12-13): blacker, for clearer grey text
+
+After launch, David found the grey supporting text "barely passes" and
+chose "blacker". Grey text (`--muted`, `--muted2`) is now held to 7:1
+(WCAG AAA) by the contrast test; everything else stays at 5:1.
+
+- Light: `--muted2 #2f3442`, `--muted #3a3f4d` (near-black greys).
+- Dark: blacker, more solid panels (`--card rgba(10,12,18,.80)`,
+  `--card-2 rgba(8,10,15,.85)`, `--card-hover rgba(16,19,28,.84)`),
+  dimmer lamp and glow (`--lamp .06`, `--glow-a .09`), and slightly lighter
+  greys (`--muted2 #b8c0d6`, `--muted #aab3cc`).
+- Measured on the services cards: weakest grey 4.4 → 7.4 : 1 (dark),
+  6.2 → 8.8 : 1 (light).
