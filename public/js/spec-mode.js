@@ -54,6 +54,7 @@
     if (kind === 'size') {
       var box = document.createElement('span');
       box.className = 'spec-box';
+      box.dataset.for = m.dataset.for;
       box.style.setProperty('--x', Math.round(r.left + ox) + 'px');
       box.style.setProperty('--y', Math.round(r.top + oy) + 'px');
       box.style.setProperty('--w', Math.round(r.width) + 'px');
@@ -86,6 +87,12 @@
 
   function draw() {
     if (!layer) return;
+    // Measure the page at rest: sections that slide in as they scroll are
+    // held in their settled place while measuring (see .spec-measuring).
+    root.classList.add('spec-measuring');
+    try { drawMarks(); } finally { root.classList.remove('spec-measuring'); }
+  }
+  function drawMarks() {
     layer.textContent = ''; fixedLayer.textContent = ''; placed = [];
     layer.style.setProperty('--doc-h', root.scrollHeight + 'px');
     var seen = new Set();
@@ -175,6 +182,8 @@
     }
   });
   addEventListener('resize', redraw);
+  // Redraw once scrolling settles: images and the tilted column move.
+  addEventListener('scroll', function () { if (layer) redraw(); }, { passive: true });
   // Theme colours may ease in over a few hundred ms: measure again after.
   new MutationObserver(function () { if (layer) { draw(); setTimeout(draw, 450); } })
     .observe(root, { attributes: true, attributeFilter: ['data-theme'] });

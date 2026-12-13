@@ -75,7 +75,8 @@ export async function lowContrast(page) {
       if (cs.visibility === 'hidden' || cs.display === 'none' || box.width === 0 || box.height === 0 || box.bottom < -50) continue;
       if (el.closest('[aria-hidden="true"], .skip-link, .spec-layer')) continue;
       const m = SpecMeasure.textContrast(el);
-      if (m.ratio !== null && m.ratio < 5) bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} "${el.textContent.trim().slice(0, 30)}" ${m.ratio.toFixed(2)}`);
+      if (m.ratio === null) { bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} not measured`); continue; }
+      if (m.ratio < 5) bad.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} "${el.textContent.trim().slice(0, 30)}" ${m.ratio.toFixed(2)}`);
     }
     return bad;
   });
@@ -482,5 +483,90 @@ test('Escape closes the open phone menu before Spec mode', async () => {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'navToggle');
   await page.keyboard.press('Escape');
   assert.equal(await page.getAttribute('#specToggle', 'aria-pressed'), 'false');
+  await page.done();
+});
+
+test('every nav control is on screen on phones (WCAG 1.4.10)', async () => {
+  for (const path of PAGES) for (const width of [320, 360, 390]) {
+    const page = await open(path, { width, height: 700 });
+    const off = await page.evaluate(() => [...document.querySelectorAll('nav a, nav button')]
+      .filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')
+      .filter((e) => { const b = e.getBoundingClientRect(); return b.left < 0 || b.right > innerWidth; })
+      .map((e) => e.id || e.textContent.trim()));
+    assert.deepEqual(off, [], `${path} at ${width}`);
+    await page.done();
+  }
+});
+
+// The worst rendered pixel behind an element's text, with the text hidden.
+async function renderedContrast(page, sel) {
+  const fg = await page.$eval(sel, (el) => {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const c = getComputedStyle(el).color;
+    for (const n of [el, ...el.querySelectorAll('*')]) { n.style.setProperty('color', 'transparent', 'important'); n.style.setProperty('text-shadow', 'none', 'important'); }
+    return c;
+  });
+  await page.waitForTimeout(150);
+  // Only the content box: text sits there, never on the border or padding.
+  const clip = await page.$eval(sel, (el) => {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el), n = (v) => parseFloat(cs[v]) || 0;
+    const x = r.left + n('borderLeftWidth') + n('paddingLeft'), y = r.top + n('borderTopWidth') + n('paddingTop');
+    return { x, y, width: r.right - n('borderRightWidth') - n('paddingRight') - x, height: r.bottom - n('borderBottomWidth') - n('paddingBottom') - y };
+  });
+  const shot = (await page.screenshot({ clip })).toString('base64');
+  return page.evaluate(async ({ shot, fg }) => {
+    const img = new Image(); img.src = 'data:image/png;base64,' + shot; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data; const ratios = [];
+    for (let i = 0; i < d.length; i += 16) {
+      const bg = { r: d[i], g: d[i + 1], b: d[i + 2], a: 1 };
+      ratios.push(SpecMeasure.contrastRatio(SpecMeasure.composite(SpecMeasure.parseColor(fg), bg), bg));
+    }
+    ratios.sort((a, b) => a - b);
+    return ratios[Math.floor(ratios.length * 0.01)];
+  }, { shot, fg });
+}
+
+test('Spec contrast never claims more than the rendered pixels show', async () => {
+  const cases = [['dark', '/', '.hero-tag'], ['light', '/', '.hero-tag'], ['dark', '/', '.service-card p'], ['dark', '/drum-exercises', '.ex-count'],
+    ['light', '/', '.exp-date'], ['light', '/music', '.timeline-year'], ['dark', '/no-such-page', '.closing p:last-child']];
+  const over = [];
+  for (const [theme, path, sel] of cases) {
+    const page = await open(path, { theme, reduced: true });
+    await withMeasure(page);
+    const tool = await page.$eval(sel, (el) => { el.scrollIntoView({ block: 'center', behavior: 'instant' }); return SpecMeasure.textContrast(el).ratio; });
+    const real = await renderedContrast(page, sel);
+    if (tool > real * 1.05) over.push(`${theme} ${path} ${sel}: tool ${tool} vs rendered ${real.toFixed(2)}`);
+    await page.done();
+  }
+  assert.deepEqual(over, []);
+});
+
+test('Spec marks sit on their controls with motion on', async () => {
+  const page = await open('/', { reduced: false });
+  await specOn(page);
+  await page.evaluate(() => document.querySelector('.project-links a').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(700);
+  const off = await page.evaluate(() => [...document.querySelectorAll('.project-links a')].slice(0, 6).map((a) => {
+    const box = document.querySelector(`.spec-box[data-for="${a.dataset.specId}"]`);
+    if (!box) return 'no box';
+    const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+    return Math.abs(r.left - b.left) > 2 || Math.abs(r.top - b.top) > 2 ? `${a.textContent.trim()} off by ${Math.round(b.top - r.top)}px` : null;
+  }).filter(Boolean));
+  assert.deepEqual(off, []);
+  await page.done();
+});
+
+test('reduced motion: the fader still shows where you are, without animating', async () => {
+  const page = await open('/', { reduced: true });
+  const top = () => page.$eval('.fader-cap', (c) => c.getBoundingClientRect().top);
+  const before = await top();
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await page.waitForTimeout(200);
+  assert.ok((await top()) > before + 100, `${before} → ${await top()}`);
+  assert.ok(parseFloat(await page.$eval('.fader-cap', (c) => getComputedStyle(c).transitionDuration)) < 0.01);
+  const layers = await page.evaluate(() => [getComputedStyle(document.body, '::before').transform, getComputedStyle(document.querySelector('main'), '::before').transform]);
+  assert.deepEqual(layers, ['none', 'none']);
   await page.done();
 });

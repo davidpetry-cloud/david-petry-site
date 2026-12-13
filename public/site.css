@@ -1601,6 +1601,7 @@ body::after {
   display: block;
   z-index: 0;
   opacity: var(--grain-op);
+  --texture-max: .5;  /* grain specks are half-transparent noise; scaled by its opacity */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 200px;
 }
@@ -3086,6 +3087,7 @@ h1:not(.hero-name) em {
    glow. Middle (main::before): two pools of lamp light on the chassis. Near:
    the panels themselves. js/console.js sets --scroll (0 to 1). */
 body::before {
+  --texture-max: .06;  /* the diffuser's strongest stripe, for Spec mode */
   inset: -12vh 0;
   background:
     radial-gradient(60vw 50vh at 85% 8%, var(--glow-a), transparent 70%),
@@ -3221,6 +3223,18 @@ html.console-js .section-label:not(.is-lit)::before { background: var(--led-off)
 .spec-toggle:hover { border-color: var(--amber); }
 .spec-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 .mini-links .spec-toggle { margin-left: 4px; }
+/* Phones: the sub-page nav must fit (WCAG 1.4.10). "Book a Session" reads
+   "Book" (its accessible name stays whole), the Spec switch slims down, and
+   the 404 page drops links its own body already offers. */
+@media (max-width: 420px) {
+  .mini-links .cta-more, .mini-links .nav-optional { display: none; }
+  .mini-links a.mini-cta { margin-left: 4px; }
+  .spec-toggle { padding: 0 8px; gap: 4px; }
+  .spec-toggle::before { width: 5px; height: 5px; }
+  .mini-links { gap: 2px; }
+}
+/* While Spec mode measures, sections that slide in are held at rest */
+.spec-measuring .reveal { animation: none !important; transition: none !important; transform: none !important; }
 .spec-layer {
   position: absolute; top: 0; left: 0; z-index: 900;
   width: 100%; height: var(--doc-h, 100%);
