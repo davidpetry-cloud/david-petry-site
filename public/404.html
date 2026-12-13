@@ -13,12 +13,14 @@
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="fader" aria-hidden="true"><span class="fader-cap"></span></div>
 <nav class="mini-nav" aria-label="Site">
   <a href="/" class="mini-logo" aria-label="DP, David Petry home">DP</a>
   <ul class="mini-links">
-    <li><a href="/music">Music</a></li>
-    <li><a href="/drum-exercises">Exercises</a></li>
-    <li><a href="/#lessons" class="mini-cta">Book a Session</a></li>
+    <li class="nav-optional"><a href="/music">Music</a></li>
+    <li class="nav-optional"><a href="/drum-exercises">Exercises</a></li>
+    <li><a href="/#lessons" class="mini-cta" aria-label="Book a Session">Book<span class="cta-more"> a Session</span></a></li>
+    <li><button type="button" class="spec-toggle" id="specToggle" aria-pressed="false" aria-label="Spec mode: show design annotations">Spec</button></li>
     <li><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button></li>
   </ul>
 </nav>
@@ -32,9 +34,12 @@
   <h2>Back in <em>time</em></h2>
   <p>Head home, or jump straight to the music or the free drum exercises.</p>
   <a href="/" class="btn-primary">Go to the home page</a>
-  <p><a href="/music">Music</a> · <a href="/drum-exercises">Drum exercises</a></p>
+  <p class="closing-links"><a href="/music">Music</a> · <a href="/drum-exercises">Drum exercises</a></p>
 </section>
 </main>
+<script src="/js/console.js" defer></script>
+<script src="/js/spec-measure.js" defer></script>
+<script src="/js/spec-mode.js" defer></script>
 <script src="/js/theme-toggle.js"></script>
 </body>
 </html>

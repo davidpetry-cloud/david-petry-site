@@ -25,7 +25,9 @@ violations, confirm private files are never published, and fail when
 `security.txt` expires, so a protection can't quietly disappear.
 
 The site uses no cookies, accounts, analytics or trackers, and collects no
-personal data.
+personal data. Two preferences are kept in your own browser only, and only
+when it allows: light or dark theme, and whether Spec mode is on. Nothing
+is sent anywhere; the policy blocks the pages from making network requests.
 
 ## Reporting a vulnerability
 
