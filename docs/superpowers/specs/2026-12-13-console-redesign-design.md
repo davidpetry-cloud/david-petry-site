@@ -302,3 +302,13 @@ tokens. The panels, LEDs, VU meter, fader, knobs and Spec mode stay. A test
 now checks every page in both themes has no background layers. The 404
 page's link row moved 28 px clear of the button above it, whose glow had
 been spilling under the text.
+
+## Amendment (David, 2026-12-14): dark panels lighter than the page
+
+With the background solid, dark-mode panels were the same colour as the
+page (1.01:1), so depth came only from the thin bevels. Panels are now a
+deep slate a clear step lighter than the page: `--card #181e2b`,
+`--card-2 #151a26`, `--card-hover #1d2433` (at least 1.15:1 against
+`--bg`, checked by a test). The dark greys went up a shade
+(`--muted2 #c2c9dc`, `--muted #b6bed4`) so grey text on the lighter panels
+still reaches 7:1. Light mode is unchanged.
