@@ -145,11 +145,31 @@ test('stat boxes have an LED meter', async () => {
   await page.done();
 });
 
-test('decorative textures stay faint', async () => {
-  const page = await open('/');
-  const op = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--grain-op')));
-  assert.ok(op <= 0.06);
-  await page.done();
+test('the page background is one solid colour, with no texture or glow layers', async () => {
+  for (const path of PAGES) for (const theme of ['dark', 'light']) {
+    const page = await open(path, { theme });
+    const layers = await page.evaluate(() => {
+      const main = document.querySelector('main');
+      const look = (el, pseudo) => {
+        const cs = getComputedStyle(el, pseudo);
+        return { content: cs.content, image: cs.backgroundImage };
+      };
+      return {
+        body: getComputedStyle(document.body).backgroundImage,
+        html: getComputedStyle(document.documentElement).backgroundImage,
+        bodyBefore: look(document.body, '::before'),
+        bodyAfter: look(document.body, '::after'),
+        mainBefore: main ? look(main, '::before') : null,
+      };
+    });
+    const empty = (l) => !l || l.content === 'none' || l.image === 'none';
+    assert.equal(layers.body, 'none', `${theme} ${path} body`);
+    assert.equal(layers.html, 'none', `${theme} ${path} html`);
+    for (const k of ['bodyBefore', 'bodyAfter', 'mainBefore']) {
+      assert.ok(empty(layers[k]), `${theme} ${path} ${k}: ${JSON.stringify(layers[k])}`);
+    }
+    await page.done();
+  }
 });
 
 test('buttons stay big enough to press', async () => {
@@ -168,32 +188,8 @@ test('no sideways scroll at 320 px', async () => {
   }
 });
 
-// The computed transform of a fixed background layer.
-const layerTransforms = (page) => page.evaluate(() => ({
-  far: getComputedStyle(document.body, '::before').transform,
-  mid: getComputedStyle(document.querySelector('main'), '::before').transform,
-}));
-
-test('depth layers move at different speeds', async () => {
-  const page = await open('/');
-  const a = await layerTransforms(page);
-  await page.evaluate(() => scrollTo(0, 1500));
-  await page.waitForTimeout(200);
-  const b = await layerTransforms(page);
-  const dy = (t) => (t === 'none' ? 0 : Number(t.match(/matrix\(([^)]+)\)/)[1].split(',')[5]));
-  const far = Math.abs(dy(b.far) - dy(a.far)), mid = Math.abs(dy(b.mid) - dy(a.mid));
-  assert.ok(far > 0 && mid > 0, JSON.stringify({ a, b }));
-  assert.ok(mid > far * 1.5, `middle moves faster than far (${mid} vs ${far})`);
-  await page.done();
-});
-
-test('reduced motion: layers and the drum column hold still', async () => {
+test('reduced motion: the drum column holds still', async () => {
   const page = await open('/', { reduced: true });
-  const a = await layerTransforms(page);
-  await page.evaluate(() => scrollTo(0, 1500));
-  await page.waitForTimeout(200);
-  assert.deepEqual(await layerTransforms(page), a);
-  await page.evaluate(() => scrollTo(0, 0));
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.hero-aside')).transform), 'none');
   await page.done();
 });
@@ -573,7 +569,5 @@ test('reduced motion: the fader still shows where you are, without animating', a
   await page.waitForTimeout(200);
   assert.ok((await top()) > before + 100, `${before} → ${await top()}`);
   assert.ok(parseFloat(await page.$eval('.fader-cap', (c) => getComputedStyle(c).transitionDuration)) < 0.01);
-  const layers = await page.evaluate(() => [getComputedStyle(document.body, '::before').transform, getComputedStyle(document.querySelector('main'), '::before').transform]);
-  assert.deepEqual(layers, ['none', 'none']);
   await page.done();
 });

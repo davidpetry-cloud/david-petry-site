@@ -291,3 +291,14 @@ chose "blacker". Grey text (`--muted`, `--muted2`) is now held to 7:1
   greys (`--muted2 #b8c0d6`, `--muted #aab3cc`).
 - Measured on the services cards: weakest grey 4.4 → 7.4 : 1 (dark),
   6.2 → 8.8 : 1 (light).
+
+## Amendment (David, 2026-12-14): a solid page background
+
+David asked for the page background to go back to one solid colour: the
+"3D texture" he had in mind was something else entirely. Removed in both
+themes: the acoustic-diffuser stripes and top glow (`body::before`), the
+lamp pools (`main::before`) and the film grain (`body::after`), with their
+tokens. The panels, LEDs, VU meter, fader, knobs and Spec mode stay. A test
+now checks every page in both themes has no background layers. The 404
+page's link row moved 28 px clear of the button above it, whose glow had
+been spilling under the text.
