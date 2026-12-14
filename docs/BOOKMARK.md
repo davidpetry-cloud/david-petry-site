@@ -10,7 +10,7 @@
 
 | What | Where |
 |---|---|
-| Website (Cloudflare Workers, free; every merge to `main` goes live) | https://david-petry-site.davidpetry.workers.dev/ |
+| Website (Cloudflare Workers, free; every merge to `main` goes live) | https://www.davidpetry.workers.dev/ |
 | Old address (Netlify), now forwarding | https://david-petry.netlify.app forwards every page to the same page above with a 301 |
 | Suno prompt book (PDF, 74 pages, December 2026 / Suno V6) | `/SUNO_prompt_book_David_Petry.pdf` |
 | Suno Prompt Toolkit (v5.0) | `/suno-toolkit.html` |
@@ -18,8 +18,10 @@
 
 ## Hosting, as it stands (11 December 2026)
 
-- **Cloudflare:** the Worker is named `david-petry-site` (its name sets the
-  address, so it must match `wrangler.jsonc`). Settings: no build command,
+- **Cloudflare:** the Worker is named `www` (renamed from `david-petry-site`
+  on 14 December 2026; its name sets the address, so it must match
+  `wrangler.jsonc`). The old address forwards here from a tiny Worker named
+  `david-petry-site` (`old-address/worker.js`; see the README). Settings: no build command,
   deploy command `npx wrangler deploy`, root `/`. Merging to `main` published
   automatically (checked after #41, #42 and #43).
 - **Netlify forwarding:** the rule is `netlify.toml` on the

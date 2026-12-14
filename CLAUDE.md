@@ -1,6 +1,6 @@
 # Instructions for working on David Petry's site
 
-Live at https://david-petry-site.davidpetry.workers.dev/ (Cloudflare Workers).
+Live at https://www.davidpetry.workers.dev/ (Cloudflare Workers).
 Everything published lives in `public/`; nothing outside it goes online.
 
 - New pages use the design tokens in `site.css` and add no inline styles:
@@ -56,6 +56,9 @@ In this repo that means:
   credits): `wrangler.jsonc` publishes `public/`. Every merge to `main`
   goes live; pull requests get free previews. Still batch related changes,
   but there is no credit budget to protect.
+- The Worker is named `www` (the address); the old Cloudflare address
+  forwards from a separate tiny Worker (`old-address/worker.js`, see
+  `README.md`). Keep the two names in step with `wrangler.jsonc`.
 - Never add Netlify config to `main`. The old address
   (`david-petry.netlify.app`) forwards to the new one from the
   `netlify-redirect` branch only; see `README.md`. The forwarding is live

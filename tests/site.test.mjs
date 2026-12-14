@@ -113,6 +113,17 @@ test('no published page or file names the old Netlify address', async () => {
   }
 });
 
+test('pages name the site by its address, www.davidpetry.workers.dev, never the old ones', async () => {
+  let found = 0;
+  for (const file of await publicFiles()) {
+    if (!['.html', '.css', '.js', '.txt'].includes(extname(file))) continue;
+    const text = await readFile(file, 'utf8');
+    assert.doesNotMatch(text, /david-petry-site\.davidpetry\.workers\.dev/, file);
+    found += (text.match(/https:\/\/www\.davidpetry\.workers\.dev\//g) || []).length;
+  }
+  assert.ok(found >= 6, `the new address appears ${found} times`);
+});
+
 test('every local link, image, script and style in the pages resolves', async () => {
   const refs = new Set();
   for (const file of (await publicFiles()).filter((f) => f.endsWith('.html') && !f.endsWith('suno-toolkit.html'))) {
@@ -134,10 +145,22 @@ test('every local link, image, script and style in the pages resolves', async ()
 test('Cloudflare publishes public/ only and uses the 404 page', async () => {
   const cfg = await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
   const json = JSON.parse(cfg.replace(/^\s*\/\/.*$/gm, ''));
-  assert.equal(json.name, 'david-petry-site');
+  assert.equal(json.name, 'www');  // sets the address www.davidpetry.workers.dev
   assert.equal(json.workers_dev, true);
   assert.equal(json.preview_urls, true);
   assert.equal(json.assets.directory, './public');
   assert.equal(json.assets.not_found_handling, '404-page');
   assert.equal(json.assets.html_handling, 'auto-trailing-slash');
+});
+
+test('the old Cloudflare address forwards each page to the same page on www', async () => {
+  const { default: worker } = await import('../old-address/worker.js');
+  const res = worker.fetch(new Request('https://david-petry-site.davidpetry.workers.dev/music?x=1'));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://www.davidpetry.workers.dev/music?x=1');
+  assert.equal(worker.fetch(new Request('https://david-petry-site.davidpetry.workers.dev/')).headers.get('location'), 'https://www.davidpetry.workers.dev/');
+});
+
+test('the old-address forwarder is never published', async () => {
+  assert.equal((await get('/old-address/worker.js')).status, 404);
 });

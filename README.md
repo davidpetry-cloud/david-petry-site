@@ -1,8 +1,8 @@
 # David Petry's site
-https://david-petry-site.davidpetry.workers.dev/
+https://www.davidpetry.workers.dev/
 
 Live at
-https://david-petry-site.davidpetry.workers.dev/
+https://www.davidpetry.workers.dev/
 
 Personal site — AI implementation consulting, music education, and a
 projects section covering shipped software.
@@ -83,6 +83,17 @@ Import a repository**, pick `davidpetry-cloud/david-petry-site`, keep the
 detected settings (no build command; deploy command `npx wrangler deploy`),
 and deploy.
 
+### The old Cloudflare address
+
+On 14 December 2026 the Worker was renamed from `david-petry-site` to `www`,
+which moved the site from `david-petry-site.davidpetry.workers.dev` to
+`www.davidpetry.workers.dev`. The old address forwards every page to the
+same page here with a permanent (301) redirect, from a separate tiny Worker
+named `david-petry-site` whose code is `old-address/worker.js` (created in
+the Cloudflare dashboard: Workers & Pages → Create → Worker, then paste the
+code). Check: https://david-petry-site.davidpetry.workers.dev/music should
+land on https://www.davidpetry.workers.dev/music.
+
 ### The old Netlify address
 
 **Status (11 December 2026): live.** `david-petry.netlify.app` forwards every
@@ -93,7 +104,7 @@ branch was deployed to Netlify by hand, and the published deploy is locked
 of `main` can't replace it with a "not found" page.
 
 Check: opening https://david-petry.netlify.app/music should land on
-https://david-petry-site.davidpetry.workers.dev/music.
+https://www.davidpetry.workers.dev/music.
 
 If the old address ever shows "Page not found" again, the lock was released
 or a newer deploy was published. To fix it (David, or a session with the

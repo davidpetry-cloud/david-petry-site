@@ -5,8 +5,9 @@
 // other branches get preview builds.
 {
   // Must match the Worker's name in Cloudflare (it sets the address:
-  // david-petry-site.davidpetry.workers.dev).
-  "name": "david-petry-site",
+  // www.davidpetry.workers.dev). Renamed from david-petry-site on
+  // 2026-12-14; the old address forwards here (see README).
+  "name": "www",
   "compatibility_date": "2026-12-01",
   // On purpose: the workers.dev address is the site's home, and preview
   // links are how pull requests are checked. Stated so Wrangler doesn't warn.
