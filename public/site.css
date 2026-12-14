@@ -62,7 +62,6 @@
   --sheen:     rgba(255, 255, 255, 0.38);
   --btn-inset: rgba(255, 255, 255, 0.25);
   --shadow:    inset 0 1px 0 var(--hi), 0 24px 48px -32px rgba(0, 0, 0, 0.8);
-  --grain-op:  0.06;
   --amber-glow: rgba(232, 160, 48, 0.40);
 
   /* Console materials (gunmetal in a dark studio) */
@@ -70,7 +69,6 @@
   --panel-hi:   rgba(255, 255, 255, 0.07);
   --panel-lo:   rgba(0, 0, 0, 0.55);
   --screw:      #3a4150;
-  --lamp:       rgba(232, 160, 48, 0.06);
   --led-on:     #2dd4bf;
   --led-off:    #26303a;
   --meter-g:    #3fcf6a;
@@ -84,7 +82,6 @@
   --knob-img-turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='%23232938' stroke='%233c4556'/%3E%3Ccircle cx='10' cy='10' r='6.2' fill='%232b3242'/%3E%3Cg transform='rotate(30 10 10)'%3E%3Cpath d='M10 3.4v4.2' stroke='%23e8a030' stroke-width='1.7' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
   --tape:          #1c2130;
   --tape-edge:     #2a3142;
-  --diffuser-img:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='0' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.012'/%3E%3Crect x='10' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.024'/%3E%3Crect x='20' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.060'/%3E%3Crect x='30' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.036'/%3E%3Crect x='40' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.036'/%3E%3Crect x='50' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.060'/%3E%3Crect x='60' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.024'/%3E%3Crect x='70' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.012'/%3E%3Crect x='80' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.048'/%3E%3Crect x='90' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.024'/%3E%3Crect x='100' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.024'/%3E%3Crect x='110' y='0' width='9' height='120' fill='%23ffffff' fill-opacity='0.048'/%3E%3C/svg%3E");
 
   /* Type: families */
   --sans:    'Outfit', sans-serif;
@@ -185,14 +182,12 @@
   --sheen:      rgba(0, 0, 0, 0.22);
   --btn-inset:  rgba(255, 255, 255, 0.3);
   --shadow:     0 1px 2px rgba(18, 24, 38, 0.06), 0 24px 48px -32px rgba(18, 24, 38, 0.32);
-  --grain-op:   0.035;
 
   /* Console materials (brushed aluminium on linen) */
   --panel:      #f6f4ef;
   --panel-hi:   rgba(255, 255, 255, 0.9);
   --panel-lo:   rgba(18, 24, 38, 0.16);
   --screw:      #b9b4aa;
-  --lamp:       rgba(125, 64, 16, 0.07);
   --led-on:     #1f3f73;
   --led-off:    #c9c5bc;
   --meter-g:    #2e7d4a;
@@ -206,7 +201,6 @@
   --knob-img-turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='%23e3dfd6' stroke='%23a7a195'/%3E%3Ccircle cx='10' cy='10' r='6.2' fill='%23efebe3'/%3E%3Cg transform='rotate(30 10 10)'%3E%3Cpath d='M10 3.4v4.2' stroke='%237d4010' stroke-width='1.7' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
   --tape:          #fbf9f4;
   --tape-edge:     #d9d4c9;
-  --diffuser-img:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='0' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.012'/%3E%3Crect x='10' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.024'/%3E%3Crect x='20' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.060'/%3E%3Crect x='30' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.036'/%3E%3Crect x='40' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.036'/%3E%3Crect x='50' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.060'/%3E%3Crect x='60' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.024'/%3E%3Crect x='70' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.012'/%3E%3Crect x='80' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.048'/%3E%3Crect x='90' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.024'/%3E%3Crect x='100' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.024'/%3E%3Crect x='110' y='0' width='9' height='120' fill='%23121826' fill-opacity='0.048'/%3E%3C/svg%3E");
 
   /* Exercise categories: one gradient per style (see "Drum exercises") */
   --cat-rock-1:   oklch(0.455 0.094 76);
@@ -295,15 +289,6 @@ body {
 .dp-theme-switching *::before,
 .dp-theme-switching *::after { transition: none !important; }
 
-/* Two fixed layers behind the content: a warm glow (::before) and film grain (::after) */
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
 /* The exercises page is one column of tools and lists, so <main> is the frame;
    on the other pages each <section> frames itself (see "section" below). */
 :where(.page-exercises) main {
@@ -313,13 +298,8 @@ body::after {
 }
 .exercise-library { padding: 0; max-width: none; }
 main, footer { position: relative; z-index: 1; }
-/* One warm glow at the top only. The teal glows that sat on the left edge and in
-   the bottom corner were taken out (David, 2026-11-15): a tint creeping in from a
-   screen corner can look like a fault in the monitor. */
-body::before {
-  background:
-    radial-gradient(60vw 50vh at 85% -5%, var(--glow-a), transparent 70%);
-}
+/* The page background is one solid colour (--bg) in both themes, with no
+   texture, grain or glow layers behind the content (David, 2026-12-14). */
 h1, h2, h3 { color: var(--white); text-wrap: balance; }
 
 /* Paragraph defaults for the two reading pages. The exercises page has only a few
@@ -1596,17 +1576,8 @@ footer { border-top-color: var(--line); color: var(--muted2); }
 }
 
 /* ============================================================
-   TEXTURE & SIGN-OFF
+   SIGN-OFF
    ============================================================ */
-/* Film grain under the content (z-index 0; main sits at 1), so it never covers text */
-body::after {
-  display: block;
-  z-index: 0;
-  opacity: var(--grain-op);
-  --texture-max: .5;  /* grain specks are half-transparent noise; scaled by its opacity */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px;
-}
 
 /* Oversized wordmark above the footer line; decorative, hidden from screen readers */
 footer { flex-wrap: wrap; row-gap: 8px; overflow: hidden; }
@@ -2950,7 +2921,7 @@ h1:not(.hero-name) em {
 .closing p { margin: 0 auto 24px; color: var(--muted2); }
 /* The 404 page's link row: main text colour, well clear of 5:1 over the
    glows and textures behind it */
-.closing .closing-links { color: var(--text); }
+.closing .closing-links { color: var(--text); margin-top: 28px; }  /* clear of the button's glow */
 
 
 /* ============================================================
@@ -3087,32 +3058,6 @@ h1:not(.hero-name) em {
   box-shadow: inset 0 1px 0 var(--panel-hi), inset 0 -1px 0 var(--panel-lo), 0 6px 20px -14px var(--panel-lo);
 }
 
-/* Depth: three layers that move at different speeds as the page scrolls.
-   Far (body::before): a studio wall of acoustic diffusers and the warm top
-   glow. Middle (main::before): two pools of lamp light on the chassis. Near:
-   the panels themselves. js/console.js sets --scroll (0 to 1). */
-body::before {
-  --texture-max: .06;  /* the diffuser's strongest stripe, for Spec mode */
-  inset: -12vh 0;
-  background:
-    radial-gradient(60vw 50vh at 85% 8%, var(--glow-a), transparent 70%),
-    var(--diffuser-img) 0 0 / 120px 120px;
-  transform: translate3d(0, calc(var(--scroll, 0) * -8vh), 0);
-}
-main::before {
-  content: '';
-  position: fixed;
-  inset: -30vh 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(38vw 34vh at 18% 38%, var(--lamp), transparent 70%),
-    radial-gradient(34vw 30vh at 82% 72%, var(--lamp), transparent 70%);
-  transform: translate3d(0, calc(var(--scroll, 0) * -24vh), 0);
-}
-@media (prefers-reduced-motion: reduce) {
-  body::before, main::before { transform: none; }
-}
 
 /* Perspective: on wide screens the drum column leans back like a meter
    bridge and straightens when pointed at or focused. */
