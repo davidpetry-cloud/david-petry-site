@@ -128,3 +128,10 @@ test('links inside sentences are underlined, not told apart by colour alone (WCA
     }
   }
 });
+
+test('the section is titled plainly "Collaborations", like Projects (David, 2026-12-14)', async () => {
+  const page = await open('/');
+  assert.equal((await page.textContent('#collaborations h2')).trim(), 'Collaborations');
+  assert.ok(!/Made\s+together/i.test(await page.textContent('#collaborations')), 'old heading still shown');
+  await page.close();
+});

@@ -31,6 +31,8 @@ employers or one-off clients.
   a question in David's playful voice and a "Let's make something" button
   to `#contact`. A second link points to the musicians list on the Music
   page ("Collaborators & Colleagues").
+- **Title:** plainly "Collaborations" (David, 2026-12-14: no "Made
+  together"); no separate small label, which would only repeat it.
 - **Growing it:** the cards reuse the project-card grid, which looks right
   with one card or many; a new entry is a few lines of HTML.
 
