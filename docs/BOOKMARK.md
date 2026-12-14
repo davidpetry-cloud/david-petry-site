@@ -1,6 +1,6 @@
 # Bookmark: where the website stands
 
-**Saved:** 2026-12-14 · **Owner:** David Petry
+**Saved:** 2026-12-14 (evening) · **Owner:** David Petry
 **To resume:** open a new Claude Code session on this repo and say
 *"Read docs/BOOKMARK.md, then continue."*
 
@@ -88,6 +88,26 @@ Spotify buttons are Spotify green (`class="is-spotify"`).
   revisit if you want all five on phones.
 - **From Drum Studio's list:** live-sound details for the website (where you
   run sound, what you handle).
+- **Redesign idea, on hold (David, 2026-12-14):** an editorial look in the
+  spirit of cfg.eu (Centre for Future Generations): a full-screen, darkened
+  photo opening with one big serif line and a thin hand-drawn line on top,
+  then a calm white page with magazine-style cards, small pastel tags and a
+  pastel "Let's make something" panel. Emulate the approach only: never
+  their logo, drawing, photos, words, code or their Adobe-hosted font. It
+  would replace the console look, not add to it. Next step when David says
+  go: choose the site (Claude suggested this one) and make a mockup.
+  `cfg.eu` and `www.cfg.eu` are on the environment's allowed hosts for
+  reference.
+- **Accessibility (David, 2026-12-14):** stay at WCAG 2.2 AA for everyone,
+  with AAA-level options for people who need them. Proposed for both sites:
+  a Display panel (high contrast 7:1, larger text, roomy spacing, motion off)
+  that also follows the device's settings, plus an accessibility statement
+  page. Six suggested UX rules for CLAUDE.md wait for David's yes; the
+  Lydian Chromatic Explorer's `docs/PROGRESS.md` lists them.
+- **Easy navigation is a strong rule (David, 2026-12-14):** menus within easy
+  reach and a way onward at the bottom of every page. The Explorer has it
+  (Back to top and links to the other views); check this site against it
+  in the next site update.
 
 ## Working notes
 
