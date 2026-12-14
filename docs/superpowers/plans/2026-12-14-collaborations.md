@@ -22,7 +22,7 @@
 - Phone widths (320 px): the extra nav link must not push controls off screen (existing test "every nav control is on screen on phones" covers it; run it).
 - Screen readers: each card link's name must say what it opens and that it opens a new tab.
 - Spec mode and the contrast sweep must still pass with the new section (run the full suite).
-- The sign-off quote must read as the series' line, not David's claim.
+- The series' closing line must not appear anywhere (a spoiler).
 - Light and dark themes both (the sweep covers both).
 
 ---
@@ -39,7 +39,7 @@
 
 - [ ] **Step 1: Write the failing tests** in `tests/collaborations.test.mjs` (server and browser as in `tests/console.test.mjs`):
   - `the home page has a Collaborations section between Projects and Where I can help`: `#collaborations` exists; its index among `main > section` is projects+1 and services-1; nav has `a[href="#collaborations"]`.
-  - `the first card names the series, the role and the sign-off`: `#collab-1-title` text contains "The Technology of Prayer"; card text contains "The Remembering with Simone Wright", "2026", "Wrote and produced the music", "The Remembering (Integration and Renewal)", "Remember Who You Are".
+  - `the first card names the series and the role, without spoiling the sign-off`: `#collab-1-title` text contains "The Technology of Prayer"; card text contains "The Remembering with Simone Wright", "2026", "Wrote and produced the music", "The Remembering (Integration and Renewal)"; the page never shows the series' closing line (a spoiler, David 2026-12-14).
   - `the card links are clean, open in a new tab and say so`: the three hrefs equal the Global Constraints values; each has `target="_blank"` and `rel` containing `noopener`; each accessible name (via `aria-labelledby`) ends with "opens in a new tab" and includes the series title.
   - `the section ends with an invitation to collaborate`: `#collaborations .cta-band a[href="#contact"]` exists; `#collaborations a[href="music.html#shared-stage"]` exists.
   - `the Music page points to the Collaborations section`: `/music` has `a[href="index.html#collaborations"]` inside `#shared-stage`.

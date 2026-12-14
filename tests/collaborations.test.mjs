@@ -31,12 +31,14 @@ test('the home page has a Collaborations section between Projects and Where I ca
   await page.close();
 });
 
-test('the first card names the series, the role and the sign-off', async () => {
+test('the first card names the series and the role, without spoiling the sign-off', async () => {
   const page = await open('/');
   assert.match(await page.textContent('#collab-1-title'), /The Technology of Prayer/);
   const card = await page.$eval('#collab-1-title', (h) => h.closest('.project-card').textContent.replace(/\s+/g, ' '));
   for (const s of ['The Remembering with Simone Wright', '2026', 'Wrote and produced the music',
-    'The Remembering (Integration and Renewal)', 'Remember Who You Are']) assert.ok(card.includes(s), s);
+    'The Remembering (Integration and Renewal)']) assert.ok(card.includes(s), s);
+  // The series' closing line is a spoiler (David, 2026-12-14): never on the page.
+  assert.ok(!/Remember Who You Are/i.test(await page.textContent('body')), 'sign-off shown');
   await page.close();
 });
 
@@ -109,4 +111,20 @@ test('a lone card spans the whole grid instead of leaving half a row empty', asy
     [c.getBoundingClientRect().width, c.parentElement.getBoundingClientRect().width]);
   assert.ok(card > grid * 0.95, `${card} of ${grid}`);
   await page.close();
+});
+
+test('links inside sentences are underlined, not told apart by colour alone (WCAG 1.4.1)', async () => {
+  for (const theme of ['dark', 'light']) {
+    for (const [path, sel] of [
+      ['/', '#collaborations .cta-band-sub a'],
+      ['/', '#projects-github'],
+      ['/music', 'a[href="index.html#collaborations"]'],
+    ]) {
+      const page = await open(path);
+      await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+      const deco = await page.$eval(sel, (a) => getComputedStyle(a).textDecorationLine);
+      assert.match(deco, /underline/, `${theme} ${path} ${sel}`);
+      await page.close();
+    }
+  }
 });

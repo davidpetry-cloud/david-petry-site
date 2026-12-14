@@ -20,7 +20,8 @@ employers or one-off clients.
     Reality**, *The Remembering with Simone Wright*, YouTube, 2026.
   - Role: wrote and produced the music, *The Remembering (Integration and
     Renewal)* (checked on Spotify: by David "Dave" Petry, 4:49).
-  - The series' sign-off, credited to the series: "Remember Who You Are."
+  - The series' closing line is left off: it's a spoiler (David,
+    2026-12-14).
   - Links, with share tags removed: Spotify
     `https://open.spotify.com/track/3B1SCogbCS9LQapz9DZ8Q7`, the episode
     `https://www.youtube.com/watch?v=nQQKDNiuifs`, the series
