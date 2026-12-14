@@ -135,3 +135,25 @@ test('the section is titled plainly "Collaborations", like Projects (David, 2026
   assert.ok(!/Made\s+together/i.test(await page.textContent('#collaborations')), 'old heading still shown');
   await page.close();
 });
+
+test('"See the series" is the one highlighted button on the card (David, 2026-12-14)', async () => {
+  const page = await open('/');
+  const primary = await page.$$eval('#collaborations .project-links a.primary', (a) => a.map((e) => e.id));
+  assert.deepEqual(primary, ['collab-1-link-3']);
+  await page.close();
+});
+
+test('the Spotify button is Spotify green, with text at 5:1 or better in both themes', async () => {
+  const lum = (rgb) => { const [r, g, b] = rgb.match(/\d+/g).slice(0, 3).map((v) => {
+    const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  for (const theme of ['dark', 'light']) {
+    const page = await open('/');
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+    const [bg, fg] = await page.$eval('#collab-1-link-1', (a) => [getComputedStyle(a).backgroundColor, getComputedStyle(a).color]);
+    assert.equal(bg, 'rgb(29, 185, 84)', theme);
+    const [hi, lo] = [lum(bg), lum(fg)].sort((x, y) => y - x);
+    assert.ok((hi + 0.05) / (lo + 0.05) >= 5, `${theme} ${fg} on ${bg}`);
+    await page.close();
+  }
+});

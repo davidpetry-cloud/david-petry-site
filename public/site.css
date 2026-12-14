@@ -1110,6 +1110,14 @@ html:has(nav.open) { overflow: hidden; }
   border-color: var(--amber);
 }
 .project-links a.primary:hover { color: var(--on-accent); filter: brightness(1.08); }
+/* Listen-on-Spotify buttons wear Spotify green (David, 2026-12-14); dark text
+   on it is about 8:1 in both themes. */
+.project-links a.is-spotify {
+  color: #0b0f17;
+  background: #1db954;
+  border-color: #1db954;
+}
+.project-links a.is-spotify:hover { color: #0b0f17; filter: brightness(1.08); }
 .project-kind,
 .cred-issuer,
 .edu-degree,
@@ -2847,7 +2855,7 @@ h1:not(.hero-name) em {
   .mini-links a.mini-cta,
   .book-cta,
   .metro-start,
-  .project-links a.primary { border: 1px solid ButtonText; }
+  .project-links a.primary, .project-links a.is-spotify { border: 1px solid ButtonText; }
   /* States that were shown by a fill: the chosen tab and the lit beat */
   .tab-btn.active,
   .tab-btn.active:hover,
