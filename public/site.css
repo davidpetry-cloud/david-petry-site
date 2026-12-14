@@ -29,16 +29,16 @@
   --surface:    #141824;
   /* Blacker, more solid panels so text reads clear of the textures behind
      (David, 2026-12-13: "blacker may work"); grey text reaches 7:1 */
-  --card:       rgba(10, 12, 18, 0.80);
-  --card-2:     rgba(8, 10, 15, 0.85);
-  --card-hover: rgba(16, 19, 28, 0.84);
+  --card:       #181e2b;  /* a clear step lighter than --bg (David, 2026-12-14) */
+  --card-2:     #151a26;
+  --card-hover: #1d2433;
   --nav-bg:     rgba(12, 15, 22, 0.66);
 
   /* Colour: text, strongest first */
   --white:  #f0f2f8;
   --text:   #d8dce8;
-  --muted2: #b8c0d6;
-  --muted:  #aab3cc;
+  --muted2: #c2c9dc;
+  --muted:  #b6bed4;
 
   /* Colour: accents */
   --amber:         #e8a030;
