@@ -70,13 +70,14 @@ test('the Music page points to the Collaborations section', async () => {
   await page.close();
 });
 
-// Projects, trimmed (David, 2026-12-14): Singapore Math, attestation-ledger and
-// Two Forecasts, One Sky are retired from the page; one link leads to every repository.
-test('Projects shows six cards, without the three David retired', async () => {
+// Projects, trimmed (David, 2026-12-14): Singapore Math, attestation-ledger,
+// Two Forecasts, One Sky, Live Sound EQ SOP and DJ Mixing SOP are retired from
+// the page (their repositories stay on GitHub); one link leads to every repository.
+test('Projects shows four cards, without the five David retired', async () => {
   const page = await open('/');
   const titles = await page.$$eval('#projects .project-card h3', (h) => h.map((e) => e.textContent));
-  assert.equal(titles.length, 6, titles.join(' | '));
-  for (const gone of ['Singapore Math', 'attestation-ledger', 'Two Forecasts']) {
+  assert.equal(titles.length, 4, titles.join(' | '));
+  for (const gone of ['Singapore Math', 'attestation-ledger', 'Two Forecasts', 'Live Sound EQ SOP', 'DJ Mixing SOP']) {
     assert.ok(!titles.some((t) => t.includes(gone)), gone);
   }
   await page.close();

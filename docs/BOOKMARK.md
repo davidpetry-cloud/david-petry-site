@@ -48,7 +48,8 @@
 | #47 | Blacker contrast: grey text reaches 7:1 in both themes |
 | #48 | Solid page background in both themes (the textured layers are gone) |
 | #49 | Dark mode: panels a clear step lighter than the page |
-| #51 | Collaborations section (first card: *The Technology of Prayer*, music for *The Remembering with Simone Wright*, 2026); Projects trimmed to six, with a link to every repository on GitHub |
+| #51 | Collaborations section (first card: *The Technology of Prayer*, music for *The Remembering with Simone Wright*, 2026); Projects trimmed, with a link to every repository on GitHub |
+| (this PR) | Projects down to four: Live Sound EQ SOP and DJ Mixing SOP leave the page; their repositories stay on GitHub |
 
 Earlier: #34–#36 and #41–#43 (Suno V6 book and toolkit, model-choice rules,
 the real address, the forwarding).
