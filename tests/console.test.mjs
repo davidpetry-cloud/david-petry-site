@@ -172,6 +172,21 @@ test('the page background is one solid colour, with no texture or glow layers', 
   }
 });
 
+test('dark mode: panels sit a clear step lighter than the page', async () => {
+  const page = await open('/', { theme: 'dark' });
+  const res = await page.evaluate(() => {
+    const M = window.SpecMeasure;
+    const page = M.parseColor(getComputedStyle(document.body).backgroundColor);
+    return ['.service-card', '.project-card', '.proof-stat'].map((sel) => {
+      const el = document.querySelector(sel);
+      const c = M.composite(M.parseColor(getComputedStyle(el).backgroundColor), page);
+      return [sel, M.contrastRatio(c, page), M.luminance ? M.luminance(c) > M.luminance(page) : null];
+    });
+  });
+  for (const [sel, ratio] of res) assert.ok(ratio >= 1.15, `${sel} only ${ratio.toFixed(2)}:1 against the page`);
+  await page.done();
+});
+
 test('buttons stay big enough to press', async () => {
   const page = await open('/');
   const small = await page.evaluate(() => [...document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta')]
