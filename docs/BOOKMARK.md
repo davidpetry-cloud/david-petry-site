@@ -1,6 +1,6 @@
 # Bookmark: where the website stands
 
-**Saved:** 2026-12-11 · **Owner:** David Petry
+**Saved:** 2026-12-14 · **Owner:** David Petry
 **To resume:** open a new Claude Code session on this repo and say
 *"Read docs/BOOKMARK.md, then continue."*
 
@@ -16,12 +16,18 @@
 | Suno Prompt Toolkit (v5.0) | `/suno-toolkit.html` |
 | Drum Studio (separate repo, GitHub Pages) | https://davidpetry-cloud.github.io/drum-studio/; its own bookmark is `docs/BOOKMARK.md` there |
 
-## Hosting, as it stands (11 December 2026)
+## Hosting, as it stands (14 December 2026)
 
 - **Cloudflare:** the Worker is named `david-petry-site` (its name sets the
   address, so it must match `wrangler.jsonc`). Settings: no build command,
   deploy command `npx wrangler deploy`, root `/`. Merging to `main` published
-  automatically (checked after #41, #42 and #43).
+  automatically (checked after #41–#43 and #47–#51). Once, after #46, the
+  build didn't start on its own and David started it from the Deployments
+  page; if a merge isn't live within a few minutes, check there and in
+  Settings → Build → Branch control.
+- **Pull requests:** Cloudflare posts a preview link on each one
+  (`<id>-david-petry-site.davidpetry.workers.dev`). Netlify also posts a
+  preview; ignore it, because it can't show the `public/` layout.
 - **Netlify forwarding:** the rule is `netlify.toml` on the
   `netlify-redirect` branch only, never on `main`. It was deployed by hand
   from that branch and the published deploy is **locked** (Deploys → Lock
@@ -33,46 +39,63 @@
   merges may still spend Netlify credits, but they can't go live while the
   deploy is locked.
 
-## Done in this stretch (7–11 December 2026)
+## Done in this stretch (12–14 December 2026)
 
 | PR | What |
 |---|---|
-| #34, #35 | Suno V6 prompt book (74 pages) and toolkit, plus a contrast fix and a leftover-line fix |
-| #36 | CLAUDE.md rules: model choice, the "waiting for Netlify" workflow, and the first bookmark |
-| #41 | The site's real address, `david-petry-site`, everywhere in the repo |
-| #42 | `wrangler.jsonc` states `workers_dev` and `preview_urls` explicitly |
-| #43 | README and CLAUDE.md: the forwarding is live and its deploy is locked |
+| #44, #45 | Bookmark updates for the move to Cloudflare |
+| #46 | Console redesign: Linen & Navy light mode, console panels and parts, LEDs, VU meter, fader, Spec mode |
+| #47 | Blacker contrast: grey text reaches 7:1 in both themes |
+| #48 | Solid page background in both themes (the textured layers are gone) |
+| #49 | Dark mode: panels a clear step lighter than the page |
+| #51 | Collaborations section (first card: *The Technology of Prayer*, music for *The Remembering with Simone Wright*, 2026); Projects trimmed to six, with a link to every repository on GitHub |
 
-Nothing is waiting in any open pull request. The "waiting for Netlify"
-workflow in CLAUDE.md no longer applies to merges, since the site isn't on
-Netlify.
+Earlier: #34–#36 and #41–#43 (Suno V6 book and toolkit, model-choice rules,
+the real address, the forwarding).
+
+Decided and closed: #50 would have moved the site to
+`www.davidpetry.workers.dev`; David chose to keep `david-petry-site`. Its
+branch is kept in case that changes.
+
+Nothing is waiting in any open pull request.
+
+## Collaborations: how to add the next card
+
+Send: title, who it was with, year, your role, and links (share tags like
+`?si=` get removed). Each card is a few lines in `public/index.html` under
+`#collaborations`, with link ids `collab-N-link-1..3` labelled by the card's
+title and the hidden "opens in a new tab" note. Rules David set: no
+spoilers from a series (its closing line stays off), the section is titled
+plainly "Collaborations", "See the series" is the highlighted button, and
+Spotify buttons are Spotify green (`class="is-spotify"`).
+`tests/collaborations.test.mjs` checks all of it.
 
 ## Open follow-ups (David)
 
-- **GitHub "Website" field:** still shows the Netlify address. Set it to the
-  Cloudflare address (gear next to "About" on the repo page). Claude can't
-  change repository settings.
 - **Cloudflare build token:** the site shares the Lydian Chromatic Explorer's
   token. Create one for this site so revoking one never breaks the other.
-- **Optional:** in Netlify, choose Stop builds so merges to `main` stop using
-  credits at all.
+- **Optional:** in Netlify, choose Stop builds (or unlink the repo) so pull
+  requests and merges stop building there at all. The locked forwarding
+  deploy keeps working either way.
+- **Ideas:** more Collaborations cards; a quote from Simone Wright (only
+  with her permission); the console look for the Lydian Chromatic Explorer,
+  as its own small project.
 - **GitHub security settings:** David's checklist page tracks them. Claude
   can't change repository settings, so flag any that look off.
 - **Optional:** the home page hides two of its five proof stats below 900px
   wide (including "74 pages"). This is a deliberate rule in `site.css`;
   revisit if you want all five on phones.
-- **Known and harmless:** `npm test` has one local-only failure ("every page
-  and the toolkit load…": a 404 on `/suno-toolkit` in the local test server).
-  It fails the same way on untouched `main`, and CI passes.
 - **From Drum Studio's list:** live-sound details for the website (where you
   run sound, what you handle).
 
 ## Working notes
 
-- The tests pin a Playwright version that can't find its own browser in cloud
-  sessions. Run them with a small launcher that points Playwright at the
-  installed Chromium, and run the test files by name (`tests/*.test.mjs`),
-  not `tests/*.mjs`, which also starts a server and never exits.
+- `npm test` runs every `tests/*.test.mjs` file (Playwright under the real
+  headers); all 65 pass locally and in CI. In a cloud session, install
+  Playwright with `--no-save` if `node_modules` is missing; Chromium is
+  already there.
+- A contrast sweep (`tests/console.test.mjs`) holds every piece of text to
+  5:1 and grey text to 7:1 in both themes, so colour changes must pass it.
 - Restart the working branch from `origin/main` after each merge (GitHub
   deletes merged branches).
 - The user's checklist page tracks the "when you're back" jobs.
