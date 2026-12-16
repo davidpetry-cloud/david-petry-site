@@ -2885,6 +2885,17 @@ h1:not(.hero-name) em {
 /* Closing section of the music page: centred, quieter text */
 .closing { text-align: center; }
 .closing p { margin: 0 auto 24px; color: var(--muted2); }
+/* Accessibility statement: a plain reading page (David, 2026-12-16) */
+.statement { max-width: 1100px; padding-top: 24px; padding-bottom: 64px; }
+.statement > ul { max-width: 72ch; }
+.statement h2 { margin: 40px 0 12px; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -0.02em; }
+.statement li { margin-bottom: 10px; line-height: 1.7; color: var(--text); }
+.statement a, footer.site-help a { text-decoration: underline; text-underline-offset: 3px; }
+footer .footer-help { color: var(--text); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+/* The same help link ends every page, in the same place (WCAG 3.2.6) */
+footer.site-help { justify-content: center; padding: 12px 20px 28px; }
+footer.site-help::before { content: none; }
+footer.site-help a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--text); }
 /* The 404 page's link row: main text colour, well clear of 5:1 over the
    glows and textures behind it */
 .closing .closing-links { color: var(--text); margin-top: 28px; }  /* clear of the button's glow */

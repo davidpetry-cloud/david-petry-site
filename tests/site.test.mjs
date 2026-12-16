@@ -12,7 +12,7 @@ import { startServer, ROOT } from './serve.mjs';
 export const PAGE_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests";
 // The Suno toolkit unpacks itself: its one inline loader is pinned by hash.
 export const TOOLKIT_CSP = "default-src 'none'; script-src 'sha256-H17TXzk+pAbJsWO6df6D5/uuMuT5qjyToDv5xSrFNJA=' blob: 'unsafe-eval'; style-src 'unsafe-inline'; font-src blob: data:; img-src 'self' data: blob:; connect-src 'self' blob: data:; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests";
-const PAGES = ['/', '/music', '/drum-exercises'];
+const PAGES = ['/', '/music', '/drum-exercises', '/accessibility'];
 
 let server, browser;
 before(async () => { server = await startServer(); browser = await chromium.launch(); });

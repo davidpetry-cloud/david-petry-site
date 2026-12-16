@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="page-music">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Accessibility statement — David Petry</title>
+<meta name="description" content="How accessible David Petry's site is: the standard it aims for, what has been checked, what is not finished, and how to report a problem.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23080a0e'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Georgia,serif' font-style='italic' fill='%23e8a030' text-anchor='middle'%3EDP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<meta name="color-scheme" content="dark light">
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="fader" aria-hidden="true"><span class="fader-cap"></span></div>
+<nav class="mini-nav" aria-label="Site">
+  <a href="/" class="mini-logo" aria-label="DP, David Petry home">DP</a>
+  <ul class="mini-links">
+    <li class="nav-optional"><a href="/music">Music</a></li>
+    <li class="nav-optional"><a href="/drum-exercises">Exercises</a></li>
+    <li><a href="/#lessons" class="mini-cta" aria-label="Book a Session">Book<span class="cta-more"> a Session</span></a></li>
+    <li><button type="button" class="spec-toggle" id="specToggle" aria-pressed="false" aria-label="Spec mode: show design annotations">Spec</button></li>
+    <li><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button></li>
+  </ul>
+</nav>
+<span id="new-tab-note" hidden>opens in a new tab</span>
+<main id="main-content">
+<div class="pagehead">
+  <h1>Accessibility <em>statement</em></h1>
+  <p class="lede">This site is for everyone who wants a lesson, a listen or a collaboration, so it should work for everyone. Here is the standard it aims for, what has been checked, what is not finished, and how to tell me about a problem. Last reviewed 16 December 2026.</p>
+</div>
+
+<section class="statement" aria-labelledby="st-standard">
+  <h2 id="st-standard">The standard</h2>
+  <p>The pages aim to meet <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> level AA (the Web Content Accessibility Guidelines from the W3C). Where it costs little to go further, they do: buttons are at least 44 px tall where the guideline asks for 24 px.</p>
+
+  <h2 id="st-in-place">What is in place</h2>
+  <ul>
+    <li><strong>Keyboard:</strong> every link and button works without a mouse. A skip link jumps past the menu, focus is always visible, and nothing sticky covers the control you are on.</li>
+    <li><strong>Screen readers:</strong> controls have names, pages have headings and landmarks, and decorative parts (the meters, the fader, the score) are hidden from assistive technology. Links that open a new tab say so.</li>
+    <li><strong>Colour:</strong> light and dark themes, following your device by default. Text contrast is at least 5:1, and grey text at least 7:1, in both. Links inside sentences are underlined, so colour is never the only signal.</li>
+    <li><strong>Motion:</strong> if your device asks for reduced motion, the drum column, the lights, the needle and the fader hold still. Nothing flashes more than three times a second.</li>
+    <li><strong>Size and layout:</strong> every page fits a 320 px screen without sideways scrolling, and the menu stays reachable on phones.</li>
+    <li><strong>Sound:</strong> the practice metronome makes sound only after you press Start.</li>
+    <li><strong>Privacy:</strong> no cookies, accounts, analytics or trackers. The pages cannot send anything anywhere.</li>
+  </ul>
+  <p>Automated tests check the contrast, the layout, the target sizes and the security policy on every change, in a real browser.</p>
+
+  <h2 id="st-gaps">Known gaps</h2>
+  <ul>
+    <li><strong>Not yet tested with real people.</strong> No one who relies on a screen reader or the keyboard alone has tried the site yet. I plan a short test before any major release and will report what it finds here.</li>
+    <li><strong>No outside audit.</strong> The checks above are my own and the automated tests'. They cannot catch everything.</li>
+    <li><strong>The Suno Prompt Toolkit</strong> is a packaged app with its own, looser security policy, and it has not been checked as closely as the other pages.</li>
+    <li><strong>The PDFs</strong> (the prompt book and the exercise sheets) have not been checked for screen-reader tagging.</li>
+    <li><strong>No display panel yet.</strong> Optional settings for stronger contrast, larger text and roomier spacing are planned but not built. Until then your browser's zoom, text size and high-contrast settings all work.</li>
+  </ul>
+
+  <h2 id="st-report">Tell me about a problem</h2>
+  <p>If something is hard to use, <a id="st-issue" aria-labelledby="st-issue new-tab-note" href="https://github.com/davidpetry-cloud/david-petry-site/issues/new" target="_blank" rel="noopener">open an accessibility issue on GitHub</a>. Say what you were trying to do, which page, and what got in the way. Your device, browser and assistive technology help but are optional. A rough note is fine.</p>
+  <p>Please keep personal details out of it, since issues are public. A security problem is different: report it privately through the link in <a id="st-security" aria-labelledby="st-security new-tab-note" href="https://github.com/davidpetry-cloud/david-petry-site/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</p>
+  <p>I aim to reply within two weeks and to fix what blocks someone from using the site first.</p>
+  <p class="closing-links"><a href="/">Home</a> · <a href="/music">Music</a> · <a href="/drum-exercises">Drum exercises</a></p>
+</section>
+</main>
+<footer class="site-help"><a href="/accessibility" aria-current="page">Accessibility statement</a></footer>
+<script src="/js/console.js" defer></script>
+<script src="/js/spec-measure.js" defer></script>
+<script src="/js/spec-mode.js" defer></script>
+<script src="/js/theme-toggle.js"></script>
+</body>
+</html>
