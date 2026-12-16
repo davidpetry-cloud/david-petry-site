@@ -10,7 +10,7 @@ let server, browser;
 before(async () => { server = await startServer(); browser = await chromium.launch(); });
 after(async () => { await browser?.close(); await server?.close(); });
 
-const PAGES = ['/', '/music', '/drum-exercises', '/no-such-page'];
+const PAGES = ['/', '/music', '/drum-exercises', '/accessibility', '/no-such-page'];
 
 // Open a page in a theme; reduced: true asks for reduced motion.
 async function open(path, { theme = 'dark', width = 1280, height = 800, reduced = false } = {}) {
