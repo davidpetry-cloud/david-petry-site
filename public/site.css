@@ -2896,6 +2896,19 @@ footer .footer-help { color: var(--text); text-decoration: underline; text-under
 footer.site-help { justify-content: center; padding: 12px 20px 28px; }
 footer.site-help::before { content: none; }
 footer.site-help a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--text); }
+/* Short story: a long reading page (David, 2026-12-17). Large type, a short
+   line, roomy spacing; chapter jumps clear the sticky bar (WCAG 2.4.11). */
+.story { padding-top: 24px; padding-bottom: 64px; }
+.story-toc ol { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 0 32px; grid-template-columns: 1fr; max-width: 720px; }
+@media (min-width: 700px) { .story-toc ol { grid-template-columns: 1fr 1fr; } }
+.story-toc a, .story .closing-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+.story a { text-decoration: underline; text-underline-offset: 3px; }
+.story h2 { margin: 48px 0 14px; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -0.02em; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.story p { max-width: 62ch; font-size: clamp(18px, 1.7vw, 20px); line-height: 1.8; margin-bottom: 18px; color: var(--text); }
+.story blockquote { margin: 20px 0 24px; padding: 4px 0 4px 20px; border-left: 3px solid var(--amber); font-style: italic; }
+.story blockquote p { margin-bottom: 10px; }
+.story .story-end { text-align: center; margin-top: 40px; }
+.story .story-rights { max-width: none; margin-top: 32px; font-size: var(--fs-sm); color: var(--muted2); }
 /* The 404 page's link row: main text colour, well clear of 5:1 over the
    glows and textures behind it */
 .closing .closing-links { color: var(--text); margin-top: 28px; }  /* clear of the button's glow */

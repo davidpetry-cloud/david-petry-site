@@ -10,7 +10,7 @@ let server, browser;
 before(async () => { server = await startServer(); browser = await chromium.launch(); });
 after(async () => { await browser?.close(); await server?.close(); });
 
-const PAGES = ['/', '/music', '/drum-exercises', '/accessibility', '/no-such-page'];
+const PAGES = ['/', '/music', '/drum-exercises', '/accessibility', '/lydian-valley', '/no-such-page'];
 
 async function open(path, { width = 390, theme = 'dark' } = {}) {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
