@@ -100,3 +100,18 @@ test('the story page has no inline script, style or handler, and says all rights
   assert.match(html, /All rights reserved/);
   assert.doesNotMatch(html, /@[a-z0-9.-]+\.[a-z]{2,}/i, 'no email address on the page');
 });
+
+test('the Music page links to the story in its own card, before the booking section', async () => {
+  const { page } = await open('/music', { width: 390 });
+  const ids = await page.$$eval('main > section', (s) => s.map((e) => e.id || e.className));
+  const i = ids.indexOf('story');
+  assert.ok(i > 0, ids.join(','));
+  assert.equal(ids[i - 1], 'drum-exercises');
+  assert.equal(ids[i + 1], 'closing');
+  const link = page.locator('#story a[href="/lydian-valley"]');
+  assert.equal(await link.count(), 1);
+  assert.match(await link.textContent(), /Lydian Valley/);
+  assert.ok((await link.boundingBox()).height >= 44, 'link is a big enough target');
+  assert.match(await page.locator('#story .cta-band-sub').textContent(), /short story/);
+  await page.close();
+});
