@@ -1,6 +1,6 @@
 # Bookmark: where the website stands
 
-**Saved:** 2026-12-14 (evening) · **Owner:** David Petry
+**Saved:** 2026-12-17 · **Owner:** David Petry
 **To resume:** open a new Claude Code session on this repo and say
 *"Read docs/BOOKMARK.md, then continue."*
 
@@ -39,7 +39,7 @@
   merges may still spend Netlify credits, but they can't go live while the
   deploy is locked.
 
-## Done in this stretch (12–14 December 2026)
+## Done in this stretch (12–17 December 2026)
 
 | PR | What |
 |---|---|
@@ -50,6 +50,8 @@
 | #49 | Dark mode: panels a clear step lighter than the page |
 | #51 | Collaborations section (first card: *The Technology of Prayer*, music for *The Remembering with Simone Wright*, 2026); Projects trimmed, with a link to every repository on GitHub |
 | (this PR) | Projects down to four: Live Sound EQ SOP and DJ Mixing SOP leave the page; their repositories stay on GitHub |
+| #54 | Six UX rules added to `CLAUDE.md` (WCAG 2.2 AA stays the standard) |
+| #55 | Accessibility statement at `/accessibility`, and the same Accessibility link at the end of every page (Home, Music, Exercises, the 404 page) |
 
 Earlier: #34–#36 and #41–#43 (Suno V6 book and toolkit, model-choice rules,
 the real address, the forwarding).
@@ -58,7 +60,7 @@ Decided and closed: #50 would have moved the site to
 `www.davidpetry.workers.dev`; David chose to keep `david-petry-site`. Its
 branch is kept in case that changes.
 
-Nothing is waiting in any open pull request.
+Nothing is waiting in any open pull request (17 December 2026).
 
 ## Collaborations: how to add the next card
 
@@ -75,9 +77,12 @@ Spotify buttons are Spotify green (`class="is-spotify"`).
 
 - **Cloudflare build token:** the site shares the Lydian Chromatic Explorer's
   token. Create one for this site so revoking one never breaks the other.
-- **Optional:** in Netlify, choose Stop builds (or unlink the repo) so pull
-  requests and merges stop building there at all. The locked forwarding
-  deploy keeps working either way.
+- **Netlify previews (David's setting):** Netlify still builds a test copy of
+  every pull request and posts a comment (seen on #54 and #55). It is
+  harmless noise. To stop it: Netlify → the `david-petry` project → Project
+  configuration → Build & deploy → Deploy previews → off (or Stop builds, or
+  unlink the repo). The locked forwarding deploy keeps working either way;
+  check `/music` on the old address afterwards.
 - **Ideas:** more Collaborations cards; a quote from Simone Wright (only
   with her permission); the console look for the Lydian Chromatic Explorer,
   as its own small project.
@@ -102,8 +107,11 @@ Spotify buttons are Spotify green (`class="is-spotify"`).
   with AAA-level options for people who need them. Proposed for both sites:
   a Display panel (high contrast 7:1, larger text, roomy spacing, motion off)
   that also follows the device's settings, plus an accessibility statement
-  page. Six suggested UX rules for CLAUDE.md wait for David's yes; the
-  Lydian Chromatic Explorer's `docs/PROGRESS.md` lists them.
+  page. **Done:** the six UX rules (#54) and the accessibility statement
+  (#55). **Still open:** the Display panel; a short test with real people,
+  including a screen-reader or keyboard-only user (then update the "Known
+  gaps" on `/accessibility`); and the Suno toolkit and the PDFs, which the
+  statement says are not checked as closely as the other pages.
 - **Easy navigation is a strong rule (David, 2026-12-14):** menus within easy
   reach and a way onward at the bottom of every page. The Explorer has it
   (Back to top and links to the other views); check this site against it
