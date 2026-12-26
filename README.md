@@ -130,8 +130,11 @@ copy was live. That is the problem this repo solves.
   collaboration under the
   [PolyForm Noncommercial License 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt).
   Keep the `Required Notice` line from [`LICENSE`](LICENSE) and credit David Petry.
-- **Content** (the writing, including "Lydian Valley", the exercise PDFs, prompt book,
-  Suno toolkit, artwork, photos and music): **all rights reserved**. The free PDFs may be downloaded
-  for your own practice.
+- **Suno prompt book** (the PDF): free to share, unchanged and with credit, for
+  noncommercial use under
+  [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+- **All other content** (the writing, including "Lydian Valley", the exercise PDFs,
+  Suno toolkit, artwork, photos and music): **all rights reserved**. The free
+  exercise PDFs may be downloaded for your own practice.
 - Commercial use needs permission. Third-party fonts and code keep their own
   licenses, listed in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

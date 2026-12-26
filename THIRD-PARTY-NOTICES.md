@@ -1,8 +1,8 @@
 # Third-party notices
 
 This site's own code and content are licensed as described in `LICENSE`
-(PolyForm Noncommercial 1.0.0 for the code; all rights reserved for the
-content). It also uses the third-party components below, which keep their
+(PolyForm Noncommercial 1.0.0 for the code; CC BY-NC-ND 4.0 for the Suno
+prompt book; all rights reserved for the other content). It also uses the third-party components below, which keep their
 own licenses. Those licenses apply only to these components.
 
 ## Test tools (not published): Apache License 2.0

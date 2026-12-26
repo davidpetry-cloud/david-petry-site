@@ -10,9 +10,10 @@ Everything published lives in `public/`; nothing outside it goes online.
   `public/metronome.js` with `sh metronome/build.sh`; don't edit it by hand.
 - Run `npm test` before every commit (Playwright, under the real headers).
 - Licensing (see `LICENSE`): the code is PolyForm Noncommercial 1.0.0 with a
-  `Required Notice` line to keep intact; the content (writing, PDFs, prompt
-  book, Suno toolkit, art, photos, music) is all rights reserved. Record any
-  new third-party code or assets in `THIRD-PARTY-NOTICES.md`.
+  `Required Notice` line to keep intact; the Suno prompt book PDF is
+  CC BY-NC-ND 4.0, as the Music page says; the other content (writing,
+  exercise PDFs, Suno toolkit, art, photos, music) is all rights reserved.
+  Record any new third-party code or assets in `THIRD-PARTY-NOTICES.md`.
 
 ## Model choice
 
