@@ -3,7 +3,7 @@
 This site's own code and content are licensed as described in `LICENSE`
 (PolyForm Noncommercial 1.0.0 for the code; all rights reserved for the
 content). It also uses the third-party components below, which keep their
-own licences. Those licences apply only to these components.
+own licenses. Those licenses apply only to these components.
 
 ## Test tools (not published): Apache License 2.0
 
@@ -15,23 +15,23 @@ nothing from it is part of the published site in `public/`.
 ## Fonts: SIL Open Font License 1.1
 
 Self-hosted from `fonts/` (and embedded in `suno-toolkit.html`). The full
-licence text for each family is in `fonts/`.
+license text for each family is in `fonts/`.
 
-| Font | Copyright | Licence file |
+| Font | Copyright | License file |
 |---|---|---|
 | Outfit | The Outfit Project Authors | `fonts/OFL-outfit.txt` |
 | DM Mono | The DM Mono Project Authors | `fonts/OFL-dm-mono.txt` |
 | Cormorant Garamond | The Cormorant Project Authors | `fonts/OFL-cormorant-garamond.txt` |
 
-The OFL lets the fonts be bundled with a website as long as the licence comes
+The OFL lets the fonts be bundled with a website as long as the license comes
 with them and the fonts are not sold on their own.
 
 ### Fonts embedded in the prompt book PDF
 
 `SUNO_prompt_book_David_Petry.pdf` embeds subsets of these fonts, as both
-licences allow:
+licenses allow:
 
-| Font | Copyright | Licence |
+| Font | Copyright | License |
 |---|---|---|
 | Liberation Sans, Serif and Mono | Red Hat, Inc. | SIL Open Font License 1.1 |
 | TeX Gyre Heros | GUST e-foundry | GUST Font License (LPPL-based) |
@@ -40,7 +40,7 @@ licences allow:
 
 `metronome.js` is compiled from `metronome/` with the Dart SDK's
 `dart compile js`. The output includes parts of the Dart runtime and core
-libraries, under this licence:
+libraries, under this license:
 
 ```
 Copyright 2012, the Dart project authors.

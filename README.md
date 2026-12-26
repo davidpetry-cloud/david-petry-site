@@ -31,7 +31,7 @@ folder only, so notes, docs and build scripts are never online.
 | `metronome.js` | Practice metronome on the exercises page, **compiled from Dart**; don't edit by hand |
 | `metronome/` (repo root) | The metronome's Dart source, checks and build script |
 | `og-card.jpg` | Open Graph preview image |
-| `SUNO_prompt_book_David_Petry.pdf` | Free 68-page download |
+| `SUNO_prompt_book_David_Petry.pdf` | Free 74-page download |
 
 Static HTML with no build step. All styling lives in `site.css`; the pages
 carry no `<style>` blocks and no `style=""` attributes, so change the look
@@ -125,13 +125,13 @@ copy was live. That is the problem this repo solves.
 
 © 2026 David Petry. Built with the help of AI tools (including Claude Code).
 
-- **Code** (HTML structure, `site.css`, `site.js`, the metronome,
+- **Code** (HTML structure, `site.css`, `site.js`, `public/js/`, the metronome,
   `art/build-score.py`, `public/_headers`, `wrangler.jsonc`, the tests): open for **noncommercial** use and
   collaboration under the
   [PolyForm Noncommercial License 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt).
   Keep the `Required Notice` line from [`LICENSE`](LICENSE) and credit David Petry.
-- **Content** (the writing, exercise PDFs, prompt book, Suno toolkit, artwork,
-  photos and music): **all rights reserved**. The free PDFs may be downloaded
+- **Content** (the writing, including "Lydian Valley", the exercise PDFs, prompt book,
+  Suno toolkit, artwork, photos and music): **all rights reserved**. The free PDFs may be downloaded
   for your own practice.
 - Commercial use needs permission. Third-party fonts and code keep their own
-  licences, listed in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+  licenses, listed in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
