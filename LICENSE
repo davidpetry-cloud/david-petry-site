@@ -10,9 +10,10 @@ Petry offers it under the terms below, to the full extent of the rights
 he holds in it.
 
 In short: the website's CODE is open for noncommercial use and
-collaboration, with credit to David Petry. The CONTENT (his writing,
-teaching materials, artwork, photos and music) stays all rights
-reserved.
+collaboration, with credit to David Petry. The free SUNO PROMPT BOOK may
+be shared, unchanged and with credit, for noncommercial use. The rest of
+the CONTENT (his writing, teaching materials, artwork, photos and music)
+stays all rights reserved.
 
 
 1. Code: PolyForm Noncommercial License 1.0.0
@@ -36,25 +37,40 @@ Where practical, please also credit David Petry wherever your work is
 shown, such as an About page, a footer or a description.
 
 
-2. Content: all rights reserved
--------------------------------
+2. Content
+----------
 
-Everything else is NOT covered by the code license and remains all
-rights reserved. That includes:
+THE SUNO PROMPT BOOK: Creative Commons
+Attribution-NonCommercial-NoDerivatives 4.0 International
+(CC BY-NC-ND 4.0)
+  The prompt book PDF (SUNO_prompt_book_David_Petry.pdf). You may copy
+  and share it for noncommercial purposes if you credit David Petry and
+  link to the license. You may not share a changed version or sell it.
+  Fonts embedded in the PDF keep their own licenses (section 5).
+  Full text: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+
+  For example:
+
+  "Suno Pro: The Prompt Book" by David Petry
+  (https://david-petry-site.davidpetry.workers.dev/music), licensed under
+  CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+EVERYTHING ELSE: all rights reserved
+  All other content is NOT covered by the code license or by the prompt
+  book's license. That includes:
   - the words on the pages (biography, services, project write-ups and
     all other text), even where they sit inside an HTML file;
   - the short story "Lydian Valley" (lydian-valley.html);
   - the drum and snare exercise PDFs (drum-exercises/, snare-exercises/);
-  - the Suno prompt book (SUNO_prompt_book_David_Petry.pdf) and the Suno
-    Prompt Toolkit (suno-toolkit.html, as a whole);
+  - the Suno Prompt Toolkit (suno-toolkit.html, as a whole);
   - the artwork and graphics (art/*.svg and the site's drumhead emblem),
     photographs (gallery-*.jpg, og-card.jpg) and music.
 
-What you may do without asking:
+What you may do with it without asking:
   - view and use the website at its official address;
-  - download the free exercise PDFs and the prompt book the site offers
-    and use them for your own personal practice and study (not to
-    republish, resell or redistribute them).
+  - download the free exercise PDFs the site offers and use them for your
+    own personal practice and study (not to republish, resell or
+    redistribute them).
 
 Anything else, including reusing the content in other works, needs David
 Petry's prior written permission.
@@ -63,8 +79,9 @@ Petry's prior written permission.
 3. Commercial use
 -----------------
 
-Anything these terms don't permit, including commercial use of the code,
-needs David Petry's prior written permission. Contact him through
+Anything these terms don't permit, including commercial use of the code
+or the prompt book, needs David Petry's prior written permission. Contact
+him through
 https://david-petry-site.davidpetry.workers.dev/.
 
 
@@ -99,6 +116,8 @@ other terms.
 --------------
 
 The code is provided "as is", without warranty of any kind, as set out
-in the PolyForm license. The content is provided "as is" as well: to the
-fullest extent the law allows, David Petry is not liable for any claim,
-damages or other liability arising from the website or its use.
+in the PolyForm license. The prompt book is provided "as is" too, as set
+out in its Creative Commons license. The other content is provided "as
+is" as well: to the fullest extent the law allows, David Petry is not
+liable for any claim, damages or other liability arising from the website
+or its use.
