@@ -9,6 +9,9 @@ Everything published lives in `public/`; nothing outside it goes online.
 - The practice metronome is Dart in `metronome/`, compiled to
   `public/metronome.js` with `sh metronome/build.sh`; don't edit it by hand.
 - Run `npm test` before every commit (Playwright, under the real headers).
+- Write in American English (practice, license, color, center) in pages,
+  docs, code comments, commit messages and pull requests. Quotations, titles
+  and names keep their own spelling (David, 2026-12-27).
 - Licensing (see `LICENSE`): the code is PolyForm Noncommercial 1.0.0 with a
   `Required Notice` line to keep intact; the Suno prompt book PDF is
   CC BY-NC-ND 4.0, as the Music page says; the other content (writing,
